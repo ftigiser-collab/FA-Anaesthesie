@@ -100,6 +100,7 @@ h2{font-size:15px;font-weight:600;color:var(--dim);margin:22px 0 10px;letter-spa
   margin-bottom:6px;letter-spacing:.2px}
 .simple b{color:var(--blue)} .studien b{color:var(--violet)}
 .abbr b{color:var(--dim)} .refline b{color:var(--faint)}
+.flagbtn{font-size:17px;line-height:1;padding:2px 3px;background:none;border:none}
 .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 
@@ -5936,7 +5937,10 @@ function Extras({c}){
 }
 
 /* ---------- Leitner-Logik ---------- */
-const KEY='paperA_v24';
+const KEY='paperA_progress';
+/* Frühere Fassungen speicherten unter wechselnden Schlüsseln. Beim ersten Start wird der
+   jüngste vorhandene Altstand übernommen, damit kein Lernfortschritt verloren geht. */
+const ALTSCHLUESSEL=(()=>{const a=[];for(let v=30;v>=1;v--)a.push('paperA_v'+v);return a;})();
 const TKEY='paperA_theme';
 function applyTheme(t){ try{
   document.body.classList.toggle('light', t==='light');
@@ -5949,12 +5953,30 @@ const DAY=86400000;
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime();};
 
 function loadState(){
-  try{const r=localStorage.getItem(KEY); return r?JSON.parse(r):{p:{},log:{}};}
-  catch(e){return {p:{},log:{}};}
+  try{
+    let r=localStorage.getItem(KEY);
+    if(!r){
+      for(const k of ALTSCHLUESSEL){
+        const alt=localStorage.getItem(k);
+        if(alt){ r=alt; try{localStorage.setItem(KEY,alt);}catch(e){} break; }
+      }
+    }
+    const d=r?JSON.parse(r):{};
+    return {p:d.p||{}, log:d.log||{}, sess:d.sess||{}};
+  }
+  catch(e){return {p:{},log:{},sess:{}};}
 }
 function saveState(s){ try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){} }
 
 const boxOf=(s,id)=> (s.p[id] && s.p[id].b) || 0;
+const lastOf=(s,id)=> (s.p[id] && typeof s.p[id].last==='number') ? s.p[id].last : null;
+const isStar=(s,id)=> !!(s.p[id] && s.p[id].star);
+const isSkip=(s,id)=> !!(s.p[id] && s.p[id].skip);
+function toggleFlag(s,id,flag){
+  const prev=s.p[id]||{};
+  const p={...s.p,[id]:{...prev,[flag]:!prev[flag]}};
+  return {...s,p};
+}
 const dueAt=(s,id)=> (s.p[id] && s.p[id].d) || 0;
 const isDue=(s,id)=> dueAt(s,id) <= today();
 
@@ -5967,6 +5989,7 @@ function rate(s,id,score){
   else nb=Math.min(5,Math.max(1,cur)+1);
   const next=today()+INTERVALS[nb]*DAY;
   const p={...s.p,[id]:{
+    ...prev,
     b:nb, d:next, t:Date.now(),
     w:(prev.w||0)+(score===0?1:0),
     u:(prev.u||0)+(score===1?1:0),
@@ -6015,9 +6038,13 @@ function Top({title,sub,onBack,right}){
 
 /* ---------- Startseite ---------- */
 function Hub({st,go,theme,toggleTheme}){
-  const dueAll=CARDS.filter(c=>isDue(st,c.id)).length;
+  const aktive=CARDS.filter(c=>!isSkip(st,c.id));
+  const dueAll=aktive.filter(c=>isDue(st,c.id)).length;
   const doneToday=st.log[String(today())]||0;
-  const learned=CARDS.filter(c=>boxOf(st,c.id)>=4).length;
+  const learned=aktive.filter(c=>lastOf(st,c.id)===2).length;
+  const markiert=CARDS.filter(c=>isStar(st,c.id)).length;
+  const schwach=aktive.filter(c=>lastOf(st,c.id)===0).length;
+  const verworfen=CARDS.length-aktive.length;
 
   return (
     <>
@@ -6038,13 +6065,18 @@ function Hub({st,go,theme,toggleTheme}){
           </button>
           <button className="tile" onClick={()=>go({v:'run',dom:null,mode:'all'})}>
             <div className="code">FREIES ÜBEN</div>
-            <div className="big" style={{color:'var(--blue)'}}>{CARDS.length}</div>
+            <div className="big" style={{color:'var(--blue)'}}>{aktive.length}</div>
             <div className="meta">Alle Domänen gemischt</div>
           </button>
           <div className="tile wide">
             <div>
               <div className="ttl">{doneToday} Fragen heute · {learned} sitzen</div>
-              <div className="meta" style={{marginTop:4}}>Antwort laut und strukturiert vortragen: präoperativ, intraoperativ, postoperativ</div>
+              <div className="meta" style={{marginTop:4}}>
+                {markiert>0 && <span>{markiert} markiert · </span>}
+                {schwach>0 && <span>{schwach} offen · </span>}
+                {verworfen>0 && <span>{verworfen} verworfen · </span>}
+                Antwort laut und strukturiert vortragen
+              </div>
             </div>
           </div>
         </div>
@@ -6052,9 +6084,9 @@ function Hub({st,go,theme,toggleTheme}){
         <h2>Grundlagen — Paper A</h2>
         <div className="tiles">
           {DOMAINS.filter(d=>d.p!=='B').map(d=>{
-            const cs=CARDS.filter(c=>c.d===d.k);
+            const cs=CARDS.filter(c=>c.d===d.k && !isSkip(st,c.id));
             const due=cs.filter(c=>isDue(st,c.id)).length;
-            const solid=cs.filter(c=>boxOf(st,c.id)>=4).length;
+            const solid=cs.filter(c=>lastOf(st,c.id)===2).length;
             return (
               <button key={d.k} className="tile" onClick={()=>go({v:'run',dom:d.k,mode:'due'})}>
                 <div className="code" style={{color:dc(d)}}>{d.k} · {cs.length} FRAGEN</div>
@@ -6063,7 +6095,7 @@ function Hub({st,go,theme,toggleTheme}){
                   {due>0 ? <span className="due">{due} fällig</span> : <span>nichts fällig</span>}
                   {' · '}{solid} sitzen
                 </div>
-                <div className="bar" style={{width:(solid/cs.length*100)+'%',background:dc(d)}}></div>
+                <div className="bar" style={{width:(cs.length?solid/cs.length*100:0)+'%',background:dc(d)}}></div>
               </button>
             );
           })}
@@ -6072,9 +6104,9 @@ function Hub({st,go,theme,toggleTheme}){
         <h2>Klinik — Paper B</h2>
         <div className="tiles">
           {DOMAINS.filter(d=>d.p==='B').map(d=>{
-            const cs=CARDS.filter(c=>c.d===d.k);
+            const cs=CARDS.filter(c=>c.d===d.k && !isSkip(st,c.id));
             const due=cs.filter(c=>isDue(st,c.id)).length;
-            const solid=cs.filter(c=>boxOf(st,c.id)>=4).length;
+            const solid=cs.filter(c=>lastOf(st,c.id)===2).length;
             return (
               <button key={d.k} className="tile" onClick={()=>go({v:'run',dom:d.k,mode:'due'})}>
                 <div className="code" style={{color:dc(d)}}>{d.k} · {cs.length} FRAGEN</div>
@@ -6083,7 +6115,7 @@ function Hub({st,go,theme,toggleTheme}){
                   {due>0 ? <span className="due">{due} fällig</span> : <span>nichts fällig</span>}
                   {' · '}{solid} sitzen
                 </div>
-                <div className="bar" style={{width:(solid/cs.length*100)+'%',background:dc(d)}}></div>
+                <div className="bar" style={{width:(cs.length?solid/cs.length*100:0)+'%',background:dc(d)}}></div>
               </button>
             );
           })}
@@ -6116,19 +6148,37 @@ function Hub({st,go,theme,toggleTheme}){
 
 /* ---------- Lernsitzung ---------- */
 function Run({st,setSt,cfg,go}){
-  const pool=useMemo(()=>{
-    let cs=cfg.dom?CARDS.filter(c=>c.d===cfg.dom):CARDS.slice();
+  const sessKey=(cfg.dom||'ALLE')+'_'+cfg.mode;
+
+  // Beim Betreten: offene Sitzung fortsetzen, sonst neue Auswahl bilden
+  const start=useMemo(()=>{
+    const gespeichert=(st.sess||{})[sessKey];
+    if(gespeichert && Array.isArray(gespeichert.ids)){
+      const ids=gespeichert.ids.filter(id=>CARDS.some(c=>c.id===id) && !isSkip(st,id));
+      if(ids.length && gespeichert.i < ids.length) return {ids, i:gespeichert.i};
+    }
+    let cs=(cfg.dom?CARDS.filter(c=>c.d===cfg.dom):CARDS.slice()).filter(c=>!isSkip(st,c.id));
     if(cfg.mode==='due'){
       const due=cs.filter(c=>isDue(st,c.id));
       cs = due.length?due:cs;
     }
-    return shuffle(cs);
-  },[cfg.dom,cfg.mode]);
+    return {ids: shuffle(cs).map(c=>c.id), i:0};
+  },[sessKey]);
 
-  const [i,setI]=useState(0);
+  const [ids,setIds]=useState(start.ids);
+  const [i,setI]=useState(start.i);
   const [open,setOpen]=useState(false);
   const [done,setDone]=useState(0);
+  const pool=ids.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean);
   const card=pool[i];
+
+  const merkeStand=(zustand,index,liste)=>{
+    const sess={...(zustand.sess||{})};
+    if(index>=liste.length) delete sess[sessKey];
+    else sess[sessKey]={ids:liste,i:index};
+    const ns={...zustand,sess};
+    saveState(ns); return ns;
+  };
 
   useEffect(()=>{window.scrollTo(0,0);},[i]);
 
@@ -6142,12 +6192,23 @@ function Run({st,setSt,cfg,go}){
   }
 
   const answer=(score)=>{
-    const ns=rate(st,card.id,score);
-    setSt(ns); saveState(ns);
+    let ns=rate(st,card.id,score);
+    ns=merkeStand(ns, i+1, ids);
+    setSt(ns);
     setDone(done+1);
     setOpen(false);
     if(i+1<pool.length) setI(i+1);
     else go({v:'fin',n:done+1});
+  };
+  const stern=()=>{ const ns=toggleFlag(st,card.id,'star'); setSt(ns); saveState(ns); };
+  const verwerfen=()=>{
+    const ns0=toggleFlag(st,card.id,'skip');
+    const neueIds=ids.filter((id,k)=> k===i ? !isSkip(ns0,id) : true);
+    const neuerIndex=Math.min(i, Math.max(0,neueIds.length-1));
+    const ns=merkeStand(ns0, neueIds.length? neuerIndex : neueIds.length, neueIds);
+    setSt(ns); setIds(neueIds); setOpen(false);
+    if(!neueIds.length) go({v:'fin',n:done});
+    else setI(neuerIndex);
   };
 
   const d=domOf(card.d);
@@ -6158,7 +6219,14 @@ function Run({st,setSt,cfg,go}){
         <div className="card" key={card.id}>
           <div className="qline">
             <span style={{color:dc(d)}}>{card.id}</span>
-            <span>Box {boxOf(st,card.id)||'—'}</span>
+            <span style={{display:'flex',alignItems:'center',gap:10}}>
+              <button className="flagbtn" onClick={stern} aria-label="Als wichtig markieren"
+                style={{color:isStar(st,card.id)?'var(--amber)':'var(--faint)'}}>
+                {isStar(st,card.id)?'★':'☆'}</button>
+              <button className="flagbtn" onClick={verwerfen} aria-label="Frage verwerfen"
+                style={{color:'var(--faint)'}}>☹</button>
+              <span>Box {boxOf(st,card.id)||'—'}</span>
+            </span>
           </div>
           <div className="q">{card.q}</div>
           {open && <>
@@ -6201,26 +6269,40 @@ function Fin({n,go}){
 }
 
 /* ---------- Referenz ---------- */
-function Ref({st,go,only}){
+function Ref({st,setSt,go,only}){
   const [q,setQ]=useState('');
   const [dom,setDom]=useState(null);
   const [openId,setOpenId]=useState(null);
+  const [filter,setFilter]=useState(only==='st'?'st':(only||'alle'));
+  const umschalten=(id,flag)=>{ const ns=toggleFlag(st,id,flag); setSt(ns); saveState(ns); };
 
   const list=useMemo(()=>{
     const t=q.trim().toLowerCase();
     return CARDS.filter(c=>{
-      if(only==='st' && !c.st) return false;
+      if(filter==='st' && !c.st) return false;
+      if(filter==='stern' && !isStar(st,c.id)) return false;
+      if(filter==='offen' && lastOf(st,c.id)!==0) return false;
+      if(filter==='weg' && !isSkip(st,c.id)) return false;
+      if(filter!=='weg' && isSkip(st,c.id)) return false;
       if(dom && c.d!==dom) return false;
       if(!t) return true;
       return (c.q+' '+c.a+' '+(c.n||'')+' '+(c.ex||'')+' '+(c.st||'')+' '+(c.ref||'')+' '+c.t.join(' ')+' '+c.id).toLowerCase().includes(t);
     });
-  },[q,dom,only]);
+  },[q,dom,filter,st]);
 
   return (<>
-    <Top title={only==='st'?"Aktuelle Studien":"Referenz"} sub={only==='st'?`${list.length} Fragen mit Studienbezug`:`${list.length} von ${CARDS.length} Fragen`} onBack={()=>go({v:'hub'})}/>
+    <Top title={filter==='st'?"Aktuelle Studien":"Referenz"} sub={`${list.length} Fragen`} onBack={()=>go({v:'hub'})}/>
     <div className="wrap">
       <input className="srch" value={q} onChange={e=>setQ(e.target.value)}
         placeholder="Suchen: Stichwort, Substanz, Fragennummer" />
+      <div style={{display:'flex',gap:6,flexWrap:'wrap',marginBottom:8}}>
+        {[['alle','Alle Fragen'],['stern','★ Markiert'],['offen','Nicht gewusst'],['st','Mit Studien'],['weg','Verworfen']].map(([k,l])=>(
+          <button key={k} className="tag" style={{padding:'6px 12px',
+            color:filter===k?'var(--green)':'var(--dim)',
+            borderColor:filter===k?'var(--r2-b)':'var(--line)'}}
+            onClick={()=>setFilter(k)}>{l}</button>
+        ))}
+      </div>
       <div style={{display:'flex',gap:6,flexWrap:'wrap',marginBottom:12}}>
         <button className="tag" style={{padding:'6px 12px',color:dom?'var(--dim)':'var(--green)',
           borderColor:dom?'var(--line)':'var(--r2-b)'}} onClick={()=>setDom(null)}>Alle</button>
@@ -6240,11 +6322,22 @@ function Ref({st,go,only}){
             <div className="h">
               <span className="boxdot" style={{background:boxCol(boxOf(st,c.id))}}></span>
               <span className="id" style={{color:dc(domOf(c.d))}}>{c.id}</span>
+              {isStar(st,c.id) && <span style={{color:'var(--amber)',fontSize:12}}>★</span>}
               <span className="qq">{c.q}</span>
             </div>
             {isOpen && <>
               <div className="aa">{c.a}</div>
               <Extras c={c}/>
+              <div style={{display:'flex',gap:8,marginTop:12}}>
+                <span className="tag" style={{padding:'6px 12px',cursor:'pointer',
+                  color:isStar(st,c.id)?'var(--amber)':'var(--dim)'}}
+                  onClick={e=>{e.stopPropagation();umschalten(c.id,'star');}}>
+                  {isStar(st,c.id)?'★ markiert':'☆ markieren'}</span>
+                <span className="tag" style={{padding:'6px 12px',cursor:'pointer',
+                  color:isSkip(st,c.id)?'var(--red)':'var(--dim)'}}
+                  onClick={e=>{e.stopPropagation();umschalten(c.id,'skip');}}>
+                  {isSkip(st,c.id)?'☹ verworfen — zurückholen':'☹ verwerfen'}</span>
+              </div>
             </>}
           </button>
         );
@@ -6260,6 +6353,54 @@ function Stats({st,setSt,go}){
     if(confirm('Lernfortschritt auf diesem Gerät löschen? Die Fragen bleiben erhalten.')){
       const s={p:{},log:{}}; setSt(s); saveState(s); setMsg('Fortschritt zurückgesetzt.');
     }
+  };
+  const wiederholung=CARDS.filter(c=>isStar(st,c.id)||lastOf(st,c.id)===0);
+  const listeExportieren=()=>{
+    try{
+      const zeilen=[];
+      zeilen.push('# Wiederholungsliste Facharztprüfung Anästhesiologie');
+      zeilen.push('');
+      zeilen.push('Erstellt am '+new Date().toLocaleDateString('de-DE')+' aus der Prüfungsfragen-App.');
+      zeilen.push('Enthalten sind alle markierten Fragen und alle, die zuletzt mit "nicht gewusst" bewertet wurden.');
+      zeilen.push('');
+      zeilen.push('Gesamt: '+wiederholung.length+' Fragen — davon '+
+        wiederholung.filter(c=>isStar(st,c.id)).length+' markiert und '+
+        wiederholung.filter(c=>lastOf(st,c.id)===0).length+' zuletzt nicht gewusst.');
+      zeilen.push('');
+      zeilen.push('---');
+      DOMAINS.forEach(d=>{
+        const cs=wiederholung.filter(c=>c.d===d.k);
+        if(!cs.length) return;
+        zeilen.push('');
+        zeilen.push('## '+d.k+' — '+d.name+'  ('+cs.length+')');
+        cs.forEach(c=>{
+          const marken=[];
+          if(isStar(st,c.id)) marken.push('markiert');
+          if(lastOf(st,c.id)===0) marken.push('nicht gewusst');
+          const e=st.p[c.id]||{};
+          marken.push('Bilanz '+(e.r||0)+'/'+(e.u||0)+'/'+(e.w||0)+' (sitzt/unsicher/nicht gewusst)');
+          zeilen.push('');
+          zeilen.push('### '+c.id+'  ['+marken.join(' · ')+']');
+          zeilen.push('');
+          zeilen.push('**Frage:** '+c.q);
+          zeilen.push('');
+          zeilen.push('**Antwort:**');
+          zeilen.push(c.a);
+          if(c.ex){ zeilen.push(''); zeilen.push('**Einfach erklärt:** '+c.ex); }
+          if(c.n){ zeilen.push(''); zeilen.push('**Prüfer hakt nach:**'); zeilen.push(c.n); }
+          if(c.st){ zeilen.push(''); zeilen.push('**Studien:** '+c.st); }
+          if(c.ref){ zeilen.push(''); zeilen.push('**Nachlesen:** '+c.ref); }
+          zeilen.push('');
+          zeilen.push('---');
+        });
+      });
+      const blob=new Blob([zeilen.join('\n')],{type:'text/markdown;charset=utf-8'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='wiederholungsliste-'+new Date().toISOString().slice(0,10)+'.md';
+      a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      setMsg('Wiederholungsliste mit '+wiederholung.length+' Fragen heruntergeladen.');
+    }catch(e){ setMsg('Export fehlgeschlagen.'); }
   };
   const exportieren=()=>{
     try{
@@ -6364,11 +6505,26 @@ function Stats({st,setSt,go}){
           return (<div key={d.k} style={{margin:'12px 0'}}>
             <div className="srow" style={{margin:'0 0 6px'}}>
               <span className="lbl" style={{color:dc(d)}}>{d.k}</span>
-              <span style={{fontVariantNumeric:'tabular-nums'}}>{solid}/{total} sitzen</span>
+              <span style={{fontVariantNumeric:'tabular-nums'}}>{solid}/{total} in Box 4/5</span>
             </div>
             <Bar k={d.k}/>
           </div>);
         })}
+      </div>
+
+      <div className="stat">
+        <div style={{fontWeight:600,marginBottom:6}}>Wiederholungsliste</div>
+        <div className="refline" style={{marginTop:0,marginBottom:10}}>
+          {wiederholung.length} Fragen — alles, was markiert ist oder zuletzt als nicht gewusst
+          bewertet wurde. Der Export enthält Frage, Antwort, Nachfragen und Quelle als Textdatei
+          und eignet sich als Grundlage für ausführlichere Lernkarten.
+        </div>
+        <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+          <button className="ghost" onClick={listeExportieren}
+            style={{color: wiederholung.length?'var(--green)':'var(--faint)'}}>
+            Wiederholungsliste herunterladen</button>
+          <button className="ghost" onClick={()=>go({v:'ref',only:'stern'})}>Markierte ansehen</button>
+        </div>
       </div>
 
       <div className="stat">
@@ -6403,7 +6559,7 @@ function App(){
 
   if(route.v==='run')  return <Run st={st} setSt={setSt} cfg={route} go={go}/>;
   if(route.v==='fin')  return <Fin n={route.n} go={go}/>;
-  if(route.v==='ref')  return <Ref st={st} go={go} only={route.only}/>;
+  if(route.v==='ref')  return <Ref st={st} setSt={setSt} go={go} only={route.only}/>;
   if(route.v==='stats')return <Stats st={st} setSt={setSt} go={go}/>;
   return <Hub st={st} go={go} theme={theme} toggleTheme={toggleTheme}/>;
 }
