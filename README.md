@@ -45,6 +45,8 @@ Sofortmaßnahmen, Diagnostik, Therapie, Nachsorge.
   oder nach dem Leeren des Browserspeichers
 - Leitner-System mit 5 Boxen, Intervalle 1 / 3 / 7 / 16 / 35 Tage
 - Eigene Ansicht "Aktuelle Studien" über alle Fragen mit Studienbezug
+- Filter "Korrigiert 12/2026" in der Referenz: alle Karten, deren Inhalt im Dezember 2026 berichtigt wurde
+  (Liste mit Gründen in `KORREKTUREN.md`)
 - Referenzmodus mit Volltextsuche über Frage, Antwort, Nachfragen, Erklärung, Studien und Querverweis
 - Fortschritt je Domäne, nur lokal auf dem Gerät gespeichert
 
