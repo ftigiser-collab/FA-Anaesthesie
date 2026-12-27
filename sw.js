@@ -2,7 +2,7 @@
    HTML: network-first (damit Updates ankommen)
    Rest: cache-first
    Bei jedem Inhaltsupdate VERSION hochzählen. */
-const VERSION = 'pruefungsfragen-v22';
+const VERSION = 'pruefungsfragen-v23';
 const CORE = [
   './',
   './index.html',

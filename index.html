@@ -91,6 +91,8 @@ h2{font-size:15px;font-weight:600;color:var(--dim);margin:22px 0 10px;letter-spa
   border-radius:0 8px 8px 0;padding:11px 13px;font-size:14.5px;color:var(--tx-simple);white-space:pre-line}
 .studien{margin-top:14px;background:var(--bx-studien);border-left:3px solid var(--violet);
   border-radius:0 8px 8px 0;padding:11px 13px;font-size:14.5px;color:var(--tx-studien);white-space:pre-line}
+.korr{margin-top:14px;border-left:3px solid var(--red);padding:4px 13px;font-size:13.5px;color:var(--dim)}
+.korr b{display:block;font-size:12px;font-weight:600;color:var(--red);margin-bottom:3px;letter-spacing:.2px}
 .abbr{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;
   font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:4px}
 .abbr span i{font-style:normal;font-weight:600;color:var(--txt);
@@ -193,6 +195,15 @@ const ABBR=[
 ["CvO₂","gemischtvenöser Sauerstoffgehalt"],
 ["CYP","Cytochrom P450"],
 ["DBS","Double Burst Stimulation, Doppelsalvenreizung"],
+["ESAIC","Europäische Gesellschaft für Anästhesiologie und Intensivmedizin"],
+["ESC","Europäische Gesellschaft für Kardiologie"],
+["ERS","Europäische Gesellschaft für Pneumologie"],
+["ESTS","Europäische Gesellschaft für Thoraxchirurgie"],
+["EASL","Europäische Gesellschaft für Leberforschung"],
+["PCI","Perkutane Koronarintervention"],
+["BNP","B-Typ natriuretisches Peptid (kardialer Biomarker)"],
+["NT-proBNP","N-terminales Propeptid des BNP (kardialer Biomarker)"],
+["BGB","Bürgerliches Gesetzbuch"],
 ["DGAI","Deutsche Gesellschaft für Anästhesiologie und Intensivmedizin"],
 ["DO₂","Sauerstoffangebot"],
 ["EDAIC","European Diploma in Anaesthesiology and Intensive Care"],
@@ -394,12 +405,14 @@ a:`Laplace für die Alveole: P = 2T / r.
 • Surfactant senkt die Oberflächenspannung, und zwar überproportional bei kleinem Radius — dadurch werden kleine Alveolen stabilisiert
 • Fehlt Surfactant: Atelektasen, Compliance ↓, Atemarbeit ↑, Shunt ↑, Hypoxämie
 • Beatmungskonsequenz: PEEP zur Offenhaltung, kleine Tidalvolumina, frühe Surfactantgabe
-• Am Herzen gilt dasselbe Gesetz in der Zylinderform: Wandspannung ∝ Druck · Radius / (2 · Wanddicke) — der dilatierte Ventrikel arbeitet ineffizienter`,
+• Am Herzen gilt dasselbe Gesetz, der Ventrikel näherungsweise als Kugel: Wandspannung = Druck · Radius / (2 · Wanddicke) — der dilatierte Ventrikel arbeitet ineffizienter
+• Am Gefäß als Zylinder entfällt der Faktor 2: Wandspannung = Druck · Radius / Wanddicke`,
 n:`„Warum ist der PEEP hier so wichtig?" — Er hält den Alveolarradius über dem kritischen Verschlussradius und verhindert zyklisches Kollabieren.
 „Wo begegnet Ihnen Laplace noch klinisch?" — Aortenaneurysma: Wandspannung steigt mit dem Radius, deshalb die durchmesserabhängige OP-Indikation.`,
 ref:`Alveolarmechanik · Surfactant und Wandspannung`,
 ex:`Eine kleine Seifenblase hat einen höheren Innendruck als eine große und würde sich in sie entleeren. Surfactant senkt die Oberflächenspannung gerade dann, wenn die Alveole klein ist — so bleiben beide Größen stabil.`,
 st:`Weniger invasive Surfactantgabe (LISA) beim Frühgeborenen: Metaanalysen zeigen weniger Beatmungspflicht und weniger bronchopulmonale Dysplasie als Intubation.`,
+kor:`Laplace: Die Formel mit Faktor 2 gilt für die Kugel (Ventrikel), nicht für den Zylinder (Gefäß).`,
 t:['Beatmung','Neonatologie','Physik']},
 
 {id:'A5',d:'A',q:'Beim Rüstwechsel warnt Sie die Pflegekraft: Die volle O₂-Flasche im Notfallrucksack stand den ganzen Sommer im Auto. Welche physikalischen Überlegungen stellen Sie an, und wie berechnen Sie die Restlaufzeit?',
@@ -409,12 +422,13 @@ Restlaufzeit = (Flaschendruck in bar × Flaschenvolumen in l) / Flow in l/min.
 Beispiel: 200 bar × 2 l ÷ 15 l/min ≈ 27 min.
 
 • O₂ ist komprimiertes Gas — der Druck fällt linear mit dem Inhalt, das Manometer ist eine echte Füllstandsanzeige
-• N₂O ist verflüssigt (~44 bar) — der Druck bleibt konstant, bis die Flüssigphase leer ist; Füllstand nur durch Wiegen
+• N₂O ist verflüssigt (Dampfdruck rund 51 bar bei 20 °C) — der Druck bleibt konstant, bis die Flüssigphase leer ist; Füllstand nur durch Wiegen
 • Rasches Öffnen führt zu adiabatischer Kompression im Ventil, mit Fett zur Zündquelle`,
 n:`„Warum wird das Flaschenventil bei Entnahme kalt?" — Adiabatische Expansion des Gases.
 „Welche Reserve planen Sie beim Transport?" — Mindestens das Doppelte der erwarteten Transportzeit, plus Reserveflasche.`,
 ref:`Gasgesetze · Gasversorgung und Transport`,
 ex:`Gas in einem festen Behälter drückt stärker, wenn es wärmer wird. Und Gas, das plötzlich entspannt, kühlt ab — deshalb wird das Flaschenventil kalt.`,
+kor:`Lachgas-Flaschendruck: 44 bar gilt erst bei etwa 15 °C, bei 20 °C sind es rund 51 bar.`,
 t:['Gerätekunde','Transport','Sicherheit']},
 
 {id:'A6',d:'A',q:'Ein Patient wird beatmet mit FiO₂ 0,21 und hat einen paO₂ von 60 mmHg bei paCO₂ 60 mmHg. Rechnen Sie mir vor, ob die Lunge schuld ist.',
@@ -575,7 +589,7 @@ t:['Sicherheit','Devices','Perioperativ']},
 {id:'A17',d:'A',q:'Nach einer schwierigen Intubation zeigt die BGA pO₂ 45 mmHg bei FiO₂ 1,0. Die Werte passen für Sie nicht zum klinischen Bild. Welche Fehler der Präanalytik prüfen Sie?',
 a:`Vor der klinischen Interpretation die Probe hinterfragen:
 
-• Luftblase in der Spritze: hebt den pO₂ an und senkt den pCO₂ — hier also unwahrscheinlich als Erklärung für einen niedrigen Wert
+• Luftblase in der Spritze: zieht den pO₂ Richtung Raumluftwert (rund 150 mmHg) und senkt den pCO₂ — unter FiO₂ 1,0 fällt der pO₂ dadurch, einen Wert von 45 mmHg erklärt sie aber nicht
 • Venöse Fehlpunktion: klassische Erklärung für einen unerwartet niedrigen pO₂
 • Verzögerte Messung bei Raumtemperatur: Leukozyten verbrauchen O₂, besonders bei Leukozytose
 • Zu viel Heparin: Verdünnung, pCO₂ fällt
@@ -586,6 +600,7 @@ n:`„Wie schließen Sie eine Tubusfehllage aus?" — Kapnographie über mehrere
 „Warum ist die Kapnographie der BGA hier überlegen?" — Sie ist sofort verfügbar und zeigt die Ösophagusintubation innerhalb weniger Atemzüge.`,
 ref:`Blutgasanalyse · Messtechnik und Präanalytik`,
 ex:`Drei Elektroden messen drei Dinge: Säuregrad, Kohlendioxid und Sauerstoff. Bikarbonat und Basenüberschuss stehen zwar auf dem Ausdruck, werden aber nur berechnet.`,
+kor:`Luftblase: verschiebt den pO₂ zum Raumluftwert hin, hebt ihn also nicht pauschal an.`,
 t:['Monitoring','Säure-Basen','Atemweg']},
 
 {id:'A18',d:'A',q:'Ein Patient soll nach vierstündiger Laparotomie extubiert werden. Der TOF-Wert am Monitor zeigt vier Antworten. Reicht Ihnen das?',
@@ -595,12 +610,13 @@ a:`Nein. Vier sichtbare Antworten sagen nichts über die TOF-Ratio.
 • Visuell oder taktil ist ein Fade unterhalb von etwa 0,4–0,5 nicht mehr zu erkennen — der Bereich zwischen 0,5 und 0,9 wird regelhaft übersehen
 • Restblockade bedeutet: Schluckstörung, Aspirationsrisiko, abgeschwächte hypoxische Atemantwort, Reintubationen
 • Verfahren: TOF am M. adductor pollicis (Kalibrierung, Vergleich mit Ausgangswert), PTC bei tiefer Blockade, DBS als Behelf
-• Konsequenz: antagonisieren — Sugammadex bei Rocuronium/Vecuronium, Neostigmin nur bei bereits einsetzender Erholung (mindestens TOF-Count 2–3)`,
+• Konsequenz: antagonisieren — Sugammadex bei Rocuronium/Vecuronium, Neostigmin erst bei einsetzender Erholung (ESAIC 2023: vier Antworten, TOF-Ratio über 0,2)`,
 n:`„Warum wirkt Neostigmin bei tiefer Blockade nicht?" — Ceiling-Effekt: Die Acetylcholinesterase ist maximal gehemmt, mehr Acetylcholin ist nicht möglich.
 „Welcher Muskel erholt sich zuerst?" — Zwerchfell und Larynxmuskulatur früher als der Adductor pollicis — der Daumen ist der strengere Wächter.`,
 ref:`Relaxometrie · Restblockade und Extubationskriterien`,
 ex:`Vier Reize hintereinander: Wird die vierte Zuckung schwächer als die erste, ist noch Relaxans wirksam. Von Hand sieht man das nur bis etwa zur Hälfte — der Rest bleibt unsichtbar und muss gemessen werden.`,
 st:`SNaPP (Lancet Respiratory Medicine 2026): Sugammadex gegenüber Neostigmin 19,0 % gegenüber 21,5 % pulmonale Komplikationen oder Tod, RR 0,88 (0,77–1,00), p = 0,049 — kleiner Effekt, überwiegend getragen von Atelektasen unklarer klinischer Bedeutung.`,
+kor:`Neostigmin-Schwelle an die ESAIC-Leitlinie 2023 angepasst (TOF-Ratio > 0,2 statt TOF-Count 2–3).`,
 t:['Relaxometrie','Extubation','Monitoring']},
 
 {id:'A19',d:'A',q:'Nach 90 Minuten Hüft-TEP hat Ihr Patient eine Kerntemperatur von 35,1 °C. Erklären Sie den Verlauf und was Sie hätten anders machen können.',
@@ -854,7 +870,8 @@ n:`„Warum ist der alte Patient besonders betroffen?" — Abgeschwächter Baror
 „Welche Dauermedikation begünstigt das?" — ACE-Hemmer und Sartane; deshalb am OP-Tag pausieren, wenn keine Herzinsuffizienz-Indikation dagegen steht.`,
 ref:`Hämodynamik · Hypotension nach Narkoseeinleitung`,
 ex:`Der Blutdruck ist das Produkt aus Auswurfleistung und Gefäßwiderstand. Narkosemittel senken beides gleichzeitig, und die Beatmung drückt zusätzlich das Blut aus dem Brustkorb heraus.`,
-st:`INPRESS (JAMA 2017): individualisierte Blutdruckziele senken postoperative Organdysfunktion; prophylaktische Noradrenalininfusion zur Einleitung in der Herzchirurgie (RCT 2026) reduziert schwere Hypotension.`,
+st:`INPRESS (JAMA 2017): individualisierte Blutdruckziele senken postoperative Organdysfunktion; EPITUBE (Br J Anaesth 2026, monozentrisch, 210 Patienten): prophylaktische Noradrenalininfusion zur Einleitung in der Herzchirurgie senkt die schwere Hypotension (MAP unter 55) nicht, nur Episoden unter 65 mmHg.`,
+kor:`EPITUBE falsch wiedergegeben: der primäre Endpunkt (schwere Hypotension) unterschied sich nicht.`,
 t:['Hämodynamik','Einleitung']},
 
 {id:'B2',d:'B',q:'Ein septischer Patient hat einen ZVD von 14 mmHg. Der Kollege sagt, Volumen brauche der nicht mehr. Was halten Sie davon?',
@@ -911,10 +928,11 @@ a:`Sinus- und AV-Knoten haben kein schnelles Natriumkanal-Aufstrichpotenzial. Ih
 • Kontraindiziert bei Präexzitation mit Vorhofflimmern (WPW): Blockade des AV-Knotens begünstigt die Überleitung über die akzessorische Bahn
 
 Therapie der Überdosierung: Calcium i.v., Atropin, Katecholamine, hochdosiertes Insulin mit Glukose, Lipidemulsion, Schrittmacher.`,
-n:`„Womit behandeln Sie stattdessen bei WPW mit Vorhofflimmern?" — Elektrische Kardioversion, medikamentös Ajmalin oder Amiodaron.
+n:`„Womit behandeln Sie stattdessen bei WPW mit Vorhofflimmern?" — Elektrische Kardioversion, medikamentös Ajmalin; Amiodaron wird bei präexzitiertem Vorhofflimmern nicht empfohlen (ESC 2019).
 „Warum wirkt Adenosin so kurz?" — Aufnahme in Erythrozyten und Endothel, Halbwertszeit unter 10 Sekunden.`,
 ref:`Kardiale Elektrophysiologie · Calciumantagonisten und Rhythmusstörungen`,
 ex:`Sinus- und AV-Knoten arbeiten mit Calcium statt Natrium. Deshalb bremsen ausgerechnet Calciumblocker den Takt und die Überleitung.`,
+kor:`Amiodaron ist bei präexzitiertem Vorhofflimmern nach ESC 2019 nicht empfohlen.`,
 t:['Rhythmus','Pharmakologie','Notfall']},
 
 {id:'B6',d:'B',q:'Eine Patientin mit schwerer Sepsis hat eine SvO₂ von 82 %. Ist das ein gutes Zeichen?',
@@ -1129,15 +1147,16 @@ t:['Niere','Perioperativ','Intensiv']},
 {id:'B18',d:'B',q:'Sie werden zu einem Patienten gerufen, der 30 Minuten nach Extubation zunehmend heiser und stridorös wird. Physiologisch: was passiert, und wie handeln Sie?',
 a:`Differenzialdiagnosen: Larynxödem, Recurrensparese, Laryngospasmus, Hämatom, Restrelaxierung, Anaphylaxie.
 
-Physiologie: Der Widerstand steigt mit der vierten Potenz der Radiusabnahme; beim Erwachsenen reduziert 1 mm Ödem den Querschnitt um etwa 20 %, beim Säugling um etwa 75 %. Bei Turbulenz wird die Atemarbeit zusätzlich unverhältnismäßig groß.
+Physiologie: Der Widerstand steigt mit der vierten Potenz der Radiusabnahme; im klassischen Modell reduziert 1 mm Ödem den Querschnitt beim Erwachsenen (8 mm) um etwa 44 %, beim Säugling (4 mm) um etwa 75 %. Bei Turbulenz wird die Atemarbeit zusätzlich unverhältnismäßig groß.
 
-Vorgehen: Oberkörper hoch, O₂, vernebeltes Adrenalin (z. B. 1 mg auf 5 ml NaCl), Steroid, Ruhe bewahren, ggf. Heliox, Reintubationsbereitschaft mit kleinerem Tubus, Videolaryngoskop und Koniotomieset bereit.
+Vorgehen: Oberkörper hoch, O₂, vernebeltes Adrenalin (je nach Quelle 1–5 mg, z. B. 1 mg auf 5 ml NaCl 0,9 % oder bis 5 ml L-Adrenalin 1 mg/ml unverdünnt), Steroid, Ruhe bewahren, ggf. Heliox, Reintubationsbereitschaft mit kleinerem Tubus, Videolaryngoskop und Koniotomieset bereit.
 Bei beidseitiger Recurrensparese droht die vollständige Verlegung, weil der einzige Öffner (M. cricoarytenoideus posterior) ausfällt — dann Reintubation und HNO-Konsil.
 Bei Halshämatom nach Schilddrüsen- oder Karotisoperation: sofortige Eröffnung der Wunde am Bett.`,
 n:`„Warum hilft Steroid erst später?" — Wirkeintritt über Stunden — es ist die Anschlussmaßnahme, Adrenalin die Sofortmaßnahme.
 „Wie prüfen Sie vor der Extubation das Risiko?" — Cuff-Leak-Test bei Risikopatienten, klinische Beurteilung, Beatmungsdauer und traumatische Intubation berücksichtigen.`,
 ref:`Postextubationsstridor · Atemwegskomplikationen im Aufwachraum`,
 ex:`Der Widerstand steigt mit der vierten Potenz, wenn der Durchmesser abnimmt. Ein Millimeter Schwellung verengt eine kindliche Luftröhre daher dramatisch stärker als eine erwachsene.`,
+kor:`Klassisches Ödemmodell: Erwachsener rund 44 %, nicht 20 %. Dosis für vernebeltes Adrenalin beim Erwachsenen als Spanne angegeben (1–5 mg), weil die Quellen auseinandergehen.`,
 t:['Atemweg','Aufwachraum','Notfall']},
 
 {id:'B19',d:'B',q:'Nach einer Spinalanästhesie klagt eine 28-jährige Patientin am zweiten Tag über starke lageabhängige Kopfschmerzen. Erklären Sie die Physiologie und Ihr Vorgehen.',
@@ -1674,7 +1693,7 @@ Dosierung: 2 mg/kg bei TOF-Count ≥ 2, 4 mg/kg bei PTC 1–2, 16 mg/kg zur Sofo
 Grenzen und Fallstricke:
 • Wirkt nicht bei Benzylisochinolinen (Cis-Atracurium, Atracurium, Mivacurium)
 • Die Reversierung löst das eigentliche Problem nicht: Ein Patient mit Atemwegsverlegung wacht auf, atmet aber möglicherweise weiter nicht — die Rückkehr zur Spontanatmung braucht Zeit und der Patient ist noch hypnotisiert
-• Anaphylaxie beschreiben
+• Anaphylaxien sind beschrieben
 • Bindet Steroidhormone: hormonelle Kontrazeption gilt für 7 Tage als unsicher
 • Erneute Relaxierung mit Aminosteroiden ist für Stunden erschwert
 
@@ -1727,7 +1746,7 @@ a:`Anaphylaxie bis Grad III.
 
 Sofortmaßnahmen:
 1. Zufuhr verdächtiger Substanzen stoppen, Operateur informieren, Hilfe rufen
-2. Adrenalin: i.v. 10–50 µg titriert, ggf. Perfusor; i.m. 0,5 mg wenn kein Zugang
+2. Adrenalin: i.v. in titrierten Boli, Grad II 10–20 µg, Grad III 50–100 µg, ggf. Perfusor; i.m. 0,5 mg wenn kein Zugang
 3. Volumen großzügig (oft mehrere Liter — massives Capillary Leak)
 4. 100 % O₂, Atemweg sichern; Bronchospasmus zusätzlich mit Salbutamol, Volatila, Magnesium
 5. Zweite Linie: H1- und H2-Blocker, Kortikoid
@@ -1739,6 +1758,7 @@ n:`„Was tun Sie, wenn Adrenalin nicht wirkt und der Patient Betablocker nimmt?
 „Woran denken Sie differenzialdiagnostisch?" — Spannungspneumothorax, Lungenembolie, Zementreaktion, hämorrhagischer Schock, Mastozytose.`,
 ref:`Perioperative Anaphylaxie · Diagnostik und Tryptase`,
 st:`NAP6 (British Journal of Anaesthesia 2018): Antibiotika und Muskelrelaxanzien als häufigste Auslöser in Großbritannien. Leitlinie zu perioperativen Sofortreaktionen (Anaesthesia Critical Care & Pain Medicine 2025).`,
+kor:`Adrenalindosis nach Schweregrad präzisiert.`,
 t:['Anaphylaxie','Notfall','Perioperativ']},
 
 {id:'C12',d:'C',q:'Bei einem 12-jährigen Jungen steigt 30 Minuten nach Einleitung mit Sevofluran das etCO₂ auf 70 mmHg, die Temperatur auf 39 °C, er wird rigide. Was tun Sie in welcher Reihenfolge?',
@@ -1819,10 +1839,11 @@ a:`• Betablocker: fortführen — abruptes Absetzen führt zu Rebound-Tachykar
 • Metformin: am OP-Tag pausieren; Laktatazidoserisiko bei Nierenfunktionsverschlechterung und Kontrastmittel
 • SGLT2-Hemmer: 3–4 Tage vorher pausieren wegen euglykämer Ketoazidose
 • Duale Plättchenhemmung nach Stent: Zeitintervalle beachten, interdisziplinär entscheiden, elektive Eingriffe verschieben`,
-n:`„Wie lange nach medikamentenbeschichtetem Stent warten Sie mit einem elektiven Eingriff?" — In der Regel 6 Monate, minimal 3 Monate bei dringlicher Indikation, unter Fortführung von ASS.
+n:`„Wie lange nach medikamentenbeschichtetem Stent warten Sie mit einem elektiven Eingriff?" — Nach elektiver PCI 6 Monate, nach akutem Koronarsyndrom 12 Monate; zeitkritische Eingriffe frühestens nach 1 beziehungsweise 3 Monaten (ESC 2022), jeweils unter Fortführung von ASS.
 „Und Diuretika?" — Am OP-Tag meist pausieren, Elektrolyte prüfen.`,
 ref:`Perioperative Dauermedikation · Absetzen und Fortführen`,
 st:`POISE-2 (NEJM 2014): perioperative Acetylsalicylsäure ohne Nutzen, mehr schwere Blutungen — gilt nicht für frisch gestentete Patienten.`,
+kor:`Stent-Wartezeiten nach ESC 2022 präzisiert.`,
 t:['Prämedikation','Dauermedikation','KHK']},
 
 {id:'C17',d:'C',q:'Eine Patientin mit Rivaroxaban soll notfallmäßig operiert werden und blutet. Wie handeln Sie?',
@@ -1906,23 +1927,25 @@ Immer: organische Ursachen suchen — Hypoxie, Hypoglykämie, Elektrolyte, Sepsi
 n:`„Wie screenen Sie?" — CAM-ICU oder ICDSC, regelmäßig und dokumentiert.
 „Was ist beim Alkoholentzug anders?" — Dort sind Benzodiazepine indiziert; Clomethiazol und Clonidin je nach Haus, plus Thiamin vor Glukose.`,
 ref:`Delir auf der Intensivstation · Prävention und Therapie`,
-st:`MIND-USA (NEJM 2018): Haloperidol und Ziprasidon verkürzen das Delir nicht. SPICE III (NEJM 2019): Dexmedetomidin als Primärsedativum ohne Mortalitätsvorteil. A2B (JAMA Network Open 2025): Dexmedetomidin oder Clonidin gegenüber Propofol.`,
+st:`MIND-USA (NEJM 2018): Haloperidol und Ziprasidon verkürzen das Delir nicht. SPICE III (NEJM 2019): Dexmedetomidin als Primärsedativum ohne Mortalitätsvorteil. A2B (JAMA 2025): weder Dexmedetomidin noch Clonidin verkürzen gegenüber Propofol die Zeit bis zur Extubation, dafür mehr Agitation und Bradykardien.`,
+kor:`A2B: Journal korrigiert (JAMA, nicht JAMA Netw Open) und Ergebnis ergänzt.`,
 t:['Delir','Intensiv','Pharmakologie']},
 
 {id:'C22',d:'C',q:'Ein Patient nimmt seit Jahren 10 mg Prednisolon. Er kommt zur Hemikolektomie. Was tun Sie?',
-a:`Substitution wegen möglicher Nebennierensuppression bei ≥ 5 mg Prednisolonäquivalent über mehr als 3 Wochen.
+a:`Substitution wegen möglicher Nebennierensuppression bei ≥ 5 mg Prednisolonäquivalent über 4 Wochen oder länger (Association of Anaesthetists 2020).
 
 Äquivalenzen: Hydrocortison 20 mg = Prednisolon 5 mg = Methylprednisolon 4 mg = Dexamethason 0,75 mg. Mineralokortikoide Wirkung: Hydrocortison stark, Prednisolon gering, Dexamethason keine.
 
 Perioperativ, orientierend nach Eingriffsgröße:
-• Klein: Dauermedikation weiter
-• Mittel: zusätzlich Hydrocortison ~50 mg/24 h
-• Groß: Hydrocortison ~100 mg/24 h, meist als kontinuierliche Gabe, Reduktion über 1–2 Tage
+• Eingriffe ohne Narkose: Dauermedikation weiter
+• Mittlere und große Eingriffe: Hydrocortison 100 mg i.v. bei Einleitung, dann 200 mg/24 h kontinuierlich (alternativ 50 mg alle 6 h)
+• Danach: bei unkompliziertem Verlauf direkt zurück zur Dauerdosis, sonst doppelte orale Dosis für 48 h — ältere, niedrigere Schemata stehen noch in vielen Hausstandards
 
 Warnzeichen der Addison-Krise: therapierefraktäre Hypotension, Hypoglykämie, Hyponatriämie, Hyperkaliämie, Erbrechen, Fieber. Therapie: Hydrocortison 100 mg i.v., Volumen, Glukose.`,
 n:`„Wie lange kann die Achse nach Absetzen supprimiert bleiben?" — Bis zu 12 Monate.
 „Welche Nebenwirkungen der Dauertherapie sind anästhesierelevant?" — Hautfragilität, Osteoporose mit Lagerungsrisiko, Diabetes, Infektneigung, verzögerte Wundheilung.`,
 ref:`Perioperative Steroidsubstitution · Nebenniereninsuffizienz`,
+kor:`Schwelle der Achsensuppression nach Woodcock 2020. Veraltetes Stufenschema (50/100 mg) durch Woodcock 2020 ersetzt.`,
 t:['Endokrin','Perioperativ']},
 
 {id:'C23',d:'C',q:'Ein Diabetiker mit Insulinpumpe steht als dritter Eingriff am Nachmittag auf dem Plan. Wie planen Sie?',
@@ -2033,13 +2056,14 @@ a:`Neostigmin hemmt die Acetylcholinesterase und erhöht Acetylcholin an nikotin
 
 Vermeidung: immer zusammen mit einem Anticholinergikum — Atropin 0,01–0,02 mg/kg (schneller Wirkeintritt, zentralgängig) oder Glycopyrronium 0,2 mg je 1 mg Neostigmin (nicht zentralgängig, längere Wirkung, weniger Tachykardie).
 
-Weitere Grenzen von Neostigmin: Ceiling-Effekt, wirkt nur bei bereits einsetzender Erholung (TOF-Count mindestens 2–3), sonst wirkungslos oder sogar paradox schwächend; Wirkeintritt 7–10 min.
+Weitere Grenzen von Neostigmin: Ceiling-Effekt, wirkt nur bei bereits einsetzender Erholung (ESAIC 2023: erst bei vier Antworten, TOF-Ratio über 0,2), sonst wirkungslos oder sogar paradox schwächend; Wirkeintritt 7–10 min.
 
 Bei Rocuronium und Vecuronium ist Sugammadex die überlegene Option — auch bei tiefer Blockade.`,
 n:`„Was ist das zentrale anticholinerge Syndrom?" — Verwirrtheit, Agitation oder Somnolenz nach Anticholinergika; Therapie mit Physostigmin.
 „Warum ist Glycopyrronium oft besser?" — Es passiert die Blut-Hirn-Schranke nicht und hat eine Wirkdauer, die besser zu Neostigmin passt.`,
 ref:`Neostigmin · Muskarinerge Nebenwirkungen und Grenzen der Antagonisierung`,
 st:`SNaPP (Lancet Respiratory Medicine 2026): kleiner, aber signifikanter Vorteil von Sugammadex bei pulmonalen Komplikationen — Neostigmin bleibt bei Benzylisochinolinen und aus Kostengründen relevant.`,
+kor:`Neostigmin-Schwelle nach ESAIC 2023 (TOF-Ratio > 0,2 statt TOF-Count 2–3).`,
 t:['Relaxanzien','Antagonisierung','Aufwachraum']},
 
 {id:'C30',d:'C',q:'Eine Patientin mit Präeklampsie erhält Magnesium. Was müssen Sie anästhesiologisch wissen?',
@@ -2049,7 +2073,7 @@ Anästhesierelevanz:
 • Potenzierung nicht-depolarisierender Relaxanzien — Dosis reduzieren, Relaxometrie zwingend
 • Verstärkte Hypotension bei neuroaxialer Blockade
 • Uterusrelaxation mit Atonieneigung
-• Überdosierung: Verlust der Muskeleigenreflexe (ab ~4 mmol/l), Atemdepression (~6 mmol/l), Herzstillstand (>10 mmol/l) — Antidot Calciumgluconat
+• Überdosierung: Verlust der Muskeleigenreflexe (ab etwa 3,5–5 mmol/l), Atemlähmung (etwa 5–6,5 mmol/l), Herzstillstand (über etwa 12 mmol/l); therapeutischer Bereich 2–4 mmol/l — Antidot Calciumgluconat
 • Renale Elimination — bei Niereninsuffizienz kumuliert es
 
 Präeklampsie im Übrigen: Thrombozyten und Gerinnung vor neuroaxialem Verfahren prüfen (HELLP), Blutdruckkontrolle mit Urapidil, Labetalol oder Nifedipin, Flüssigkeit restriktiv wegen Lungenödemrisiko, Regionalanästhesie bei normaler Gerinnung bevorzugt.`,
@@ -2057,6 +2081,7 @@ n:`„Warum überwachen Sie die Patellarsehnenreflexe?" — Sie fallen vor der A
 „Welche Thrombozytenzahl für die Spinalanästhesie?" — Meist ab 70–80/nl vertretbar, entscheidend sind Verlauf und Gesamtbild.`,
 ref:`Magnesium bei Präeklampsie · Neuromuskuläre Wechselwirkung`,
 st:`Magpie (Lancet 2002): Magnesiumsulfat halbiert das Eklampsierisiko. Metaanalysen: Magnesium ist Diazepam und Phenytoin zur Eklampsieprophylaxe überlegen.`,
+kor:`Magnesium-Toxizitätsschwellen an die üblichen Referenzwerte angepasst.`,
 t:['Geburtshilfe','Pharmakologie','Neuromuskulär']},
 {id:'C31',d:'C',q:'Sie führen eine Narkose mit Sevofluran bei einem 80-Jährigen mit chronischem Alkoholkonsum. Welche Konzentration steuern Sie an und warum?',
 a:`Zielgröße ist die endexspiratorische Konzentration im Verhältnis zur altersadaptierten MAC.
@@ -2212,7 +2237,7 @@ t:['TIVA','Pharmakokinetik','Narkoseführung']},
 {id:'C40',d:'C',q:'Ein Patient entwickelt intraoperativ eine breitkomplexige Tachykardie mit Puls. Welche Antiarrhythmika kennen Sie und was tun Sie?',
 a:`Erst die Stabilität beurteilen: Bei Instabilität (Hypotension, Ischämie, Herzinsuffizienz, Bewusstseinstrübung) synchronisierte Kardioversion in Narkose.
 
-Bei Stabilität: reversible Ursachen suchen — Elektrolyte (Kalium, Magnesium), Hypoxie, Ischämie, Medikamente, flache Narkose, QT-verlängernde Substanzen. Dann Amiodaron 300 mg über 20–60 min.
+Bei Stabilität: reversible Ursachen suchen — Elektrolyte (Kalium, Magnesium), Hypoxie, Ischämie, Medikamente, flache Narkose, QT-verlängernde Substanzen. Dann Amiodaron 300 mg über 10–60 min (ERC). Bei Instabilität und bis zu drei erfolglosen Kardioversionen: 300 mg über 10–20 min, dann erneut kardiovertieren.
 
 Vaughan-Williams-Klassen:
 • I Natriumkanalblocker (Ia Ajmalin, Ib Lidocain, Ic Flecainid)
@@ -2226,6 +2251,7 @@ Vorhofflimmern mit Präexzitation: kein Verapamil, kein Digoxin, kein Adenosin �
 n:`„Warum ist Amiodaron trotz Nebenwirkungen die Standardwahl im Notfall?" — Breites Wirkspektrum, geringe negative Inotropie im Vergleich zu Alternativen.
 „Was ist bei Adenosin zu beachten?" — Halbwertszeit unter 10 Sekunden, schnelle Injektion mit Nachspülen, kurze Asystolie und Flush; kontraindiziert bei Asthma und Präexzitation.`,
 ref:`Antiarrhythmika · Vaughan-Williams-Klassifikation und Notfalltherapie`,
+kor:`Amiodaron-Dauer nach ERC getrennt: stabil 10–60 min, instabil nach erfolgloser Kardioversion 10–20 min.`,
 t:['Rhythmus','Pharmakologie','Notfall']},
 
 {id:'C41',d:'C',q:'Bei Ausleitung steigt der Blutdruck auf 210/110. Welche Substanz wählen Sie und warum gerade diese?',
@@ -2259,7 +2285,8 @@ n:`„Warum ist die erste Dosis unabhängig von der Nierenfunktion?" — Sie fü
 „Welche Antibiotika beeinflussen die neuromuskuläre Übertragung?" — Aminoglykoside und in geringerem Maß Clindamycin und Polymyxine — Verstärkung der Relaxanswirkung.`,
 ref:`Antiinfektiva · Pharmakokinetik und Pharmakodynamik bei Sepsis`,
 ex:`Manche Antibiotika wirken über die Zeit, in der ihr Spiegel oberhalb der Wirkschwelle bleibt, andere über die Höhe der Spitze. Danach richtet sich, ob man häufiger oder höher dosiert.`,
-st:`Metaanalysen und BLING III (NEJM 2024): kontinuierliche gegenüber intermittierender Betalaktamgabe bei Sepsis mit Trend zu besserem Überleben, formal knapp nicht signifikant.`,
+st:`BLING III (JAMA 2024): kontinuierliche gegenüber intermittierender Betalaktamgabe mit 90-Tage-Sterblichkeit 24,9 % gegenüber 26,8 %, knapp nicht signifikant; die begleitende Metaanalyse (JAMA 2024) zeigt einen signifikanten Überlebensvorteil.`,
+kor:`BLING III erschien in JAMA, nicht im NEJM; Zahlen ergänzt.`,
 t:['Antiinfektiva','Sepsis','Pharmakokinetik']},
 
 {id:'C43',d:'C',q:'Ein Patient mit Hodentumor in der Vorgeschichte kommt zur Laparotomie. Der Onkologe erwähnt Bleomycin. Was ändert das für Sie?',
@@ -2343,7 +2370,7 @@ Praktisch: Antisialagogum, Sedierung mit erhaltener Atmung (Dexmedetomidin oder 
 n:`„Was passiert bei beidseitiger Recurrensparese?" — Stridor und Verlegung, weil der einzige Öffner, der M. cricoarytenoideus posterior, ausfällt.
 „Welcher Muskel wird nicht vom Recurrens versorgt?" — Der M. cricothyroideus, versorgt vom Ramus externus des N. laryngeus superior — seine Läsion führt zur Stimmschwäche in hohen Lagen.`,
 ref:`Wachintubation · Innervation des Larynx`,
-st:`Leitlinie der Difficult Airway Society zur wachen tracheale Intubation (Anaesthesia 2020) mit standardisiertem Vorgehen.`,
+st:`Leitlinie der Difficult Airway Society zur wachen trachealen Intubation (Anaesthesia 2020) mit standardisiertem Vorgehen.`,
 t:['Atemweg','Anatomie','Wachintubation']},
 
 {id:'D2',d:'D',q:'Sie intubieren im Notfall und hören links kein Atemgeräusch. Erklären Sie anatomisch und beschreiben Sie Ihr Vorgehen.',
@@ -2498,13 +2525,14 @@ a:`Anatomie des Kindes:
 • Obligate Nasenatmung in den ersten Lebensmonaten
 
 Bei Epiglottitis: Kind nicht aufregen, keine Racheninspektion ohne Vorbereitung, keine Blutentnahme vorab; Einleitung inhalativ mit Sevofluran in Sitzposition mit erhaltener Spontanatmung im OP, HNO mit starrer Bronchoskopie und Tracheotomiebereitschaft anwesend, kleinere Tubusgröße bereithalten, danach Antibiotika und Intensivüberwachung.`,
-n:`„Warum ist 1 mm Ödem beim Säugling dramatisch?" — Der Querschnitt fällt um etwa 75 %, beim Erwachsenen nur um etwa 20 % — der Widerstand steigt mit der vierten Potenz.
+n:`„Warum ist 1 mm Ödem beim Säugling dramatisch?" — Der Querschnitt fällt um etwa 75 %, beim Erwachsenen (Modell 8 mm) um etwa 44 % — der Widerstand steigt mit der vierten Potenz.
 „Warum keine Koniotomie beim Kleinkind?" — Die Membran ist sehr klein; empfohlen sind Nadeltechnik mit Oxygenierung oder chirurgische Tracheotomie.`,
 ref:`Kinderatemweg · Anatomische Unterschiede und Epiglottitis`,
+kor:`Klassisches Ödemmodell: Erwachsener rund 44 %, nicht 20 %.`,
 t:['Kinder','Atemweg','Notfall']},
 
 {id:'D12',d:'D',q:'Cannot intubate, cannot oxygenate. Beschreiben Sie den anatomisch geführten Notfallzugang.',
-a:`Zielstruktur: Lig. cricothyroideum zwischen Unterrand des Schildknorpels und Oberrand des Ringknorpels — oberflächlich, gering vaskularisiert, etwa 9–10 mm breit.
+a:`Zielstruktur: Lig. cricothyroideum zwischen Unterrand des Schildknorpels und Oberrand des Ringknorpels — oberflächlich, gering vaskularisiert, nur rund 1 cm hoch.
 
 Technik nach Leitlinie (Skalpell–Bougie–Tubus):
 1. Laut aussprechen: „Cannot intubate, cannot oxygenate", Hilfe rufen
@@ -2519,6 +2547,7 @@ n:`„Wann treffen Sie die Entscheidung?" — Die S1-Leitlinie Atemwegsmanagemen
 „Was ist bei fettem oder voroperiertem Hals zu bedenken?" — Landmarken sonographisch identifizieren, wenn Zeit bleibt — die Membrandarstellung im Ultraschall ist schnell erlernbar.`,
 ref:`Front-of-Neck-Access · Koniotomie nach Leitlinie`,
 st:`NAP4 (British Journal of Anaesthesia 2011): Atemwegskomplikationen häufig durch verzögerte Entscheidung zum chirurgischen Atemweg. Leitlinie der Difficult Airway Society (2015) mit Skalpell-Bougie-Tubus-Technik.`,
+kor:`Maß der Krikothyroidmembran: rund 1 cm hoch, Breite variabel.`,
 t:['Atemweg','Notfall','Anatomie']},
 
 {id:'D13',d:'D',q:'Ein Patient wird nach acht Stunden Bauchlage mit Fußheberschwäche wach. Ordnen Sie das ein und sagen Sie, wie Sie vorbeugen.',
@@ -2614,12 +2643,13 @@ Eine liegende Magensonde:
 
 Deshalb: Die Sonde vor Einleitung absaugen und den Patienten trotzdem als aspirationsgefährdet behandeln — RSI, Oberkörper hoch, Präoxygenierung, Absaugung bereit, Videolaryngoskopie.
 
-Nüchternheitsgrenzen: klare Flüssigkeit 2 h, Muttermilch 4 h, leichte Mahlzeit 6 h. Sie gelten nicht bei Ileus, akutem Abdomen, Trauma, Schwangerschaft ab dem 2. Trimenon, Magenentleerungsstörung und unter GLP-1-Rezeptoragonisten.`,
+Nüchternheitsgrenzen: beim Erwachsenen klare Flüssigkeit 2 h, leichte Mahlzeit 6 h; beim Kind 6-4-3-1-Regel (siehe M11). Sie gelten nicht bei Ileus, akutem Abdomen, Trauma, Schwangerschaft ab dem 2. Trimenon, Magenentleerungsstörung und unter GLP-1-Rezeptoragonisten.`,
 n:`„Was können Sie sonographisch beurteilen?" — Den Mageninhalt im Antrum — qualitative und semiquantitative Beurteilung, zunehmend Standard bei unklarer Nüchternheit.
 „Krikoiddruck — ja oder nein?" — Umstritten: kann die Sicht verschlechtern und die Maskenbeatmung erschweren; bei schlechter Sicht lösen.`,
 ref:`Unterer Ösophagussphinkter · Nüchternheit und Magensonographie`,
 ex:`Der Verschluss zum Magen ist kein Muskelring mit Schalter, sondern eine Zone aus Druck und günstigem Winkel. Eine Sonde hält diese Zone offen und schwächt sie.`,
 st:`Perlas und Kollegen: sonographische Beurteilung des Magenantrums als Standardwerkzeug bei unklarer Nüchternheit.`,
+kor:`Nüchternzeiten für Erwachsene und Kinder getrennt (S1-Leitlinie DGAI 2022).`,
 t:['Aspiration','Anatomie','Atemweg']},
 
 {id:'D19',d:'D',q:'Ein Patient mit Thoraxtrauma wird zunehmend instabil, das Atemgeräusch rechts fehlt. Was tun Sie sofort und wo genau?',
@@ -2657,7 +2687,7 @@ a:`Hinterwandinfarkt im Versorgungsgebiet der rechten Koronararterie.
 Koronaranatomie:
 • Ramus interventricularis anterior: Vorderwand, Septum, Herzspitze — V1 bis V4
 • Ramus circumflexus: Lateralwand — I, aVL, V5, V6
-• Rechte Koronararterie: Hinterwand, rechter Ventrikel, in etwa 85–90 % Sinus- und AV-Knoten — II, III, aVF
+• Rechte Koronararterie: Hinterwand, rechter Ventrikel, Sinusknoten in etwa 60 %, AV-Knoten in etwa 80–90 % — II, III, aVF
 • Rechtsversorgungstyp bei etwa 70–80 %
 
 Konsequenz: rechtspräkordiale Ableitungen V3R und V4R ableiten. Bei Rechtsherzbeteiligung ist der Patient vorlastabhängig — Nitrate und aggressive Vasodilatation sind gefährlich, stattdessen Volumen und Perfusionsdruck sichern. Bradykardie und AV-Blockierungen sind zu erwarten, Schrittmacherbereitschaft.
@@ -2666,6 +2696,7 @@ Klappenanatomie: Aortenklappe zwischen linkem Ventrikel und Aorta mit Abgang bei
 n:`„Warum ist die Mitralinsuffizienz nach Infarkt so bedrohlich?" — Akutes Lungenödem ohne Zeit zur Adaptation des linken Vorhofs.
 „Wie beurteilen Sie das intraoperativ?" — Transösophageale Echokardiographie, neue Wandbewegungsstörungen als frühestes Zeichen der Ischämie.`,
 ref:`Kardiale Anatomie · Koronarversorgung und EKG-Zuordnung`,
+kor:`Die RCA versorgt den Sinusknoten nur in rund 60 %.`,
 t:['Kardio','Anatomie','Ischämie']},
 
 {id:'D22',d:'D',q:'Bei einer Kataraktoperation in Retrobulbäranästhesie wird der Patient plötzlich bradykard. Erklären Sie anatomisch.',
@@ -2707,7 +2738,7 @@ a:`Handgelenksblockade der drei Nerven, jeweils sonographisch oder nach Landmark
 Für einzelne Finger: Fingerblock mit Injektion beidseits der Grundphalanx; heute gilt Adrenalinzusatz in üblicher Verdünnung als vertretbar, klassisch wurde er vermieden.
 
 Praktisch: kleine Volumina von 3–5 ml je Nerv, keine hohen Drücke, Sonographie erhöht Erfolg und Sicherheit.`,
-n:`„Welcher Nerv versorgt die Handinnenfläche ulnar dorsal?" — Der Ramus dorsalis des N. ulnaris, der proximal des Handgelenks abgeht — daher weiter proximal blockieren.
+n:`„Welcher Nerv versorgt den ulnaren Handrücken?" — Der Ramus dorsalis des N. ulnaris, der proximal des Handgelenks abgeht — daher weiter proximal blockieren.
 „Wann ist der Handgelenksblock unzureichend?" — Bei Blutsperre am Oberarm — dann ist ein Plexusverfahren nötig.`,
 ref:`Distale Blockaden der oberen Extremität · Handgelenksblock`,
 t:['Regionalanästhesie','Anatomie']},
@@ -3609,7 +3640,7 @@ a:`Herzinsuffizienz ist einer der stärksten perioperativen Risikofaktoren: nach
 
 Vorgehen:
 • Klinik zuerst: Dyspnoe, Leistungsknick, Nykturie, Knöchelödeme, gestaute Halsvenen, Belastbarkeit im Verlauf der letzten Wochen
-• Natriuretische Peptide bestimmen bei kardiovaskulärer Vorerkrankung oder Alter ab 65 vor Eingriffen mittleren oder hohen Risikos; pathologisch ab NT-proBNP über 125 pg/ml beziehungsweise BNP über 100 pg/ml. Der Vergleich mit Vorwerten zeigt die Dynamik
+• Natriuretische Peptide bestimmen bei kardiovaskulärer Vorerkrankung oder Alter ab 65 vor Eingriffen mittleren oder hohen Risikos; eine Herzinsuffizienz ist im chronischen Setting unwahrscheinlich unter NT-proBNP 125 pg/ml beziehungsweise BNP 35 pg/ml; als präoperative Risikoschwelle gelten NT-proBNP über 300 pg/ml beziehungsweise BNP über 92 pg/ml (Canadian Cardiovascular Society 2017). Der Vergleich mit Vorwerten zeigt die Dynamik
 • Transthorakale Echokardiographie bei neuer Dyspnoe, auffälligem Befund oder Verdacht auf neue ventrikuläre Funktionsstörung
 • Klassifikation nach Ejektionsfraktion: HFrEF bis 40 %, HFmrEF 41–49 %, HFpEF ab 50 % mit zusätzlichen Hinweisen auf diastolische Dysfunktion
 
@@ -3618,6 +3649,7 @@ n:`„Was ist der Leitsatz zur präoperativen Diagnostik?" — Der geplante Eing
 „Welche Form ist häufig übersehen?" — HFpEF, die etwa die Hälfte aller Fälle ausmacht, typischerweise bei adipösen Frauen — die Sterblichkeit unterscheidet sich nicht von der HFrEF.`,
 ref:`Roth S, Wagner NM: Perioperatives Management der Herzinsuffizienz im Kontext der SGLT2-Inhibitor-Therapie · Anästh Intensivmed 2026;67:4–15`,
 st:`Lerman et al. (JAMA 2019 und JAMA Surg 2019): deutlich erhöhte Sterblichkeit auch bei asymptomatischer Einschränkung der Ejektionsfraktion, ebenso nach ambulanten Eingriffen. STRONG-HF (Lancet 2022): frühe Aufdosierung der Herzinsuffizienztherapie senkt Sterblichkeit und Rehospitalisierung.`,
+kor:`BNP-Grenzwerte vermischt (100 pg/ml ist der Akutwert); Diagnostik- und Risikoschwellen getrennt, Quelle der Risikoschwelle ergänzt.`,
 t:['Kardio','Präoperativ','Leitlinie']},
 
 {id:'F26',d:'F',q:'Ihr Patient nimmt Empagliflozin und hat postoperativ eine metabolische Azidose bei normalem Blutzucker. Was ist los und was tun Sie?',
@@ -4048,7 +4080,7 @@ t:['Regionalanästhesie','Thorax','Schmerz']},
 a:`Anlage grundsätzlich in Narkose — beim Kind Standard und in Registern sicher.
 
 Optionen:
-• Kaudalblock: Zugang über den Hiatus sacralis, sonographisch kontrolliert. Dosis nach Armitage: 0,5 ml/kg für sakral, 1,0 ml/kg bis mittthorakal, meist Ropivacain 0,2 %; Höchstvolumen beachten. Ideal bis etwa 20–25 kg, danach lässt die Ausbreitung nach
+• Kaudalblock: Zugang über den Hiatus sacralis, sonographisch kontrolliert. Dosis nach Armitage: 0,5 ml/kg für sakral, 1,0 ml/kg bis thorakolumbal, 1,25 ml/kg bis mittthorakal, meist Ropivacain 0,2 %; Höchstvolumen beachten. Ideal bis etwa 20–25 kg, danach lässt die Ausbreitung nach
 • Ilioinguinalis- und Iliohypogastricus-Block: sonographisch medial der Spina iliaca anterior superior zwischen M. obliquus internus und M. transversus, 0,1–0,2 ml/kg — sehr treffsicher unter Sicht
 • Transversus-abdominis-Plane-Block als Alternative
 • Wundinfiltration durch den Operateur als einfachste Ergänzung
@@ -4058,6 +4090,7 @@ n:`„Welche Nebenwirkung der Kaudalanästhesie besprechen Sie mit den Eltern?" 
 „Warum ist der Ilioinguinalis-Block früher häufig misslungen?" — Ohne Ultraschall lag das Depot oft in der falschen Schicht; unter Sicht steigt die Erfolgsrate deutlich und das Volumen sinkt.`,
 ref:`Kinderregionalanästhesie · Kaudalblock und Bauchwandblöcke`,
 st:`ADARPEF und das PRAN-Register: sehr niedrige Komplikationsraten der Regionalanästhesie beim Kind, auch bei Anlage in Narkose.`,
+kor:`Armitage-Schema vervollständigt.`,
 t:['Kinder','Regionalanästhesie','Schmerz']},
 
 {id:'G23',d:'G',q:'Was ist eine intravenöse Regionalanästhesie und wo sind die Grenzen?',
@@ -4144,7 +4177,7 @@ t:['Regionalanästhesie','Gerinnung','Leitlinie']},
 {id:'H1',d:'H',q:'Ein Vierjähriger kommt zur elektiven Leistenhernie. Wie bereiten Sie ihn und die Eltern vor?',
 a:`Prämedikationsvisite: Vorerkrankungen, Frühgeburtlichkeit, Syndrome, Herzgeräusch, Schnarchen, Infektzeichen, Allergien, Impfstatus, Voroperationen und frühere Narkoseprobleme in der Familie (maligne Hyperthermie), Zahnstatus, Gewicht messen — nicht schätzen.
 
-Nüchternheit: klare Flüssigkeit 1 Stunde (in vielen Häusern jetzt liberalisiert), Muttermilch 4 Stunden, Formulanahrung und leichte Mahlzeit 6 Stunden. Kinder sollen nicht durstig und hungrig warten — das erhöht Unruhe, Hypoglykämie und Kreislaufinstabilität.
+Nüchternheit: klare Flüssigkeit bis 1 Stunde, Muttermilch 3 Stunden, Formula- oder Kuhmilch und kleine leichte Mahlzeit 4 Stunden, vollwertige Mahlzeit 6 Stunden (6-4-3-1-Regel, S1-Leitlinie DGAI 2022). Kinder sollen nicht durstig und hungrig warten — das erhöht Unruhe, Hypoglykämie und Kreislaufinstabilität.
 
 Vorbereitung des Kindes: altersgerechte Erklärung, Elternbegleitung bis zur Einleitung, EMLA oder Lidocain-Prilocain-Pflaster mindestens 45–60 Minuten vorher, Lieblingskuscheltier, ruhige Umgebung, Ablenkung.
 Prämedikation medikamentös nur bei Bedarf: Midazolam 0,3–0,5 mg/kg oral (maximal 10–15 mg) etwa 20–30 Minuten vorher, alternativ intranasal Dexmedetomidin 1–2 µg/kg mit geringerer paradoxer Reaktion.
@@ -4153,6 +4186,7 @@ Eltern aufklären über Ablauf, Analgesieplan, Übelkeit, Aufwachverhalten und E
 n:`„Wann sagen Sie ab?" — Bei fieberhaftem Infekt der unteren Atemwege, produktivem Husten, deutlich reduziertem Allgemeinzustand; bei banalem Schnupfen ohne Fieber meist nicht.
 „Was ist die häufigste Angstquelle?" — Die Trennung von den Eltern und die Maske, nicht der Eingriff selbst.`,
 ref:`Kinderanästhesie · Prämedikation, Nüchternheit und Elternbegleitung`,
+kor:`Kindernüchternheit nach S1-Leitlinie DGAI 2022 (6-4-3-1-Regel): Muttermilch 3 statt 4 h, Formula 4 statt 6 h.`,
 t:['Kinder','Prämedikation','Organisation']},
 
 {id:'H2',d:'H',q:'Beschreiben Sie eine inhalative Einleitung bei einem Kleinkind.',
@@ -4304,13 +4338,14 @@ a:`Strabismus- und Adenotonsillenoperationen gehören zu den Eingriffen mit dem 
 
 Risikofaktoren beim Kind (POVOC-Score): Alter über 3 Jahre, Eingriffsdauer über 30 Minuten, Strabismus- oder Adenotonsillenoperation, Erbrechen in der Eigen- oder Familienanamnese.
 
-Prophylaxe: Bei zwei oder mehr Faktoren mindestens zwei Substanzen kombinieren — Dexamethason 0,15 mg/kg (maximal 8 mg) nach Einleitung plus Ondansetron 0,1 mg/kg (maximal 4 mg) gegen Ende, ergänzend Dimenhydrinat 0,5 mg/kg.
+Prophylaxe: Bei zwei oder mehr Faktoren mindestens zwei Substanzen kombinieren — Dexamethason 0,15 mg/kg (maximal 5 mg) nach Einleitung plus Ondansetron 0,1 mg/kg (maximal 4 mg) gegen Ende, ergänzend Dimenhydrinat 0,5 mg/kg.
 Ergänzend: totale intravenöse Anästhesie statt Volatila, Verzicht auf Lachgas, Opioidersparnis durch Regionalverfahren, ausreichende Hydrierung, keine erzwungene orale Aufnahme vor Entlassung.
 
 Therapie bei Versagen: andere Substanzklasse wählen, Flüssigkeit, Analgesie und Blasenfüllung prüfen.`,
 n:`„Warum ist Erbrechen beim Kind besonders relevant?" — Es ist der häufigste Grund für ungeplante stationäre Aufnahme nach ambulanten Eingriffen und für Nahtdehiszenz nach Strabismuschirurgie.
 „Was ist der okulokardiale Reflex in diesem Zusammenhang?" — Zug am Augenmuskel löst Bradykardie aus — Manipulation stoppen, Atropin bereithalten.`,
 ref:`Kinderanästhesie · Postoperatives Erbrechen und POVOC-Score`,
+kor:`Pädiatrische Dexamethason-Höchstdosis nach Konsensusleitlinie 2020.`,
 t:['Kinder','PONV','Prophylaxe']},
 
 {id:'H13',d:'H',q:'Ein Dreijähriger ist im Aufwachraum untröstlich, wirft sich hin und her und erkennt die Eltern nicht. Was ist das und was tun Sie?',
@@ -4333,13 +4368,14 @@ a:`Postoperative Apnoen — zentral, obstruktiv oder gemischt, gehäuft bei Frü
 
 Risiko sinkt mit steigendem postkonzeptionellem Alter. Übliche Vorgaben: stationäre Überwachung mit Apnoemonitor und Pulsoxymetrie für mindestens 12–24 apnoefreie Stunden bei Frühgeborenen bis etwa 60 Wochen postkonzeptionell, bei reif Geborenen bis etwa 44–46 Wochen. Kein ambulanter Eingriff.
 
-Maßnahmen: Anämie präoperativ korrigieren, Koffeinzitrat 10 mg/kg intravenös als Prophylaxe erwägen, Opioide sparsam, Regionalverfahren bevorzugen — Spinal- oder Kaudalanästhesie ohne Sedierung senkt die frühe Apnoerate.
+Maßnahmen: Anämie präoperativ korrigieren, Coffeincitrat 20 mg/kg intravenös (entspricht 10 mg/kg Coffein-Base) als Prophylaxe erwägen, Opioide sparsam, Regionalverfahren bevorzugen — Spinal- oder Kaudalanästhesie ohne Sedierung senkt die frühe Apnoerate.
 
 Aufklärung der Eltern über die Überwachungsnotwendigkeit und den Verzicht auf ambulante Durchführung.`,
 n:`„Was zeigte die GAS-Studie?" — Regional- gegenüber Allgemeinanästhesie beim Säugling ohne Unterschied in der neurologischen Entwicklung mit 2 und 5 Jahren; die Apnoerate war in der frühen Phase unter Regionalanästhesie geringer.
 „Warum wirkt Koffein?" — Es steigert den zentralen Atemantrieb und die Zwerchfellkontraktilität.`,
 ref:`Ehemaliges Frühgeborenes · Postoperative Apnoe und Überwachung`,
 st:`GAS-Studie (Lancet 2016 und 2019): kein Unterschied im neurologischen Ergebnis zwischen Regional- und Allgemeinanästhesie beim Säugling; FDA-Warnung zu wiederholten Narkosen unter 3 Jahren bleibt umstritten.`,
+kor:`Coffeincitrat und Coffein-Base verwechselt.`,
 t:['Kinder','Neonatologie','Überwachung']},
 
 {id:'H15',d:'H',q:'Ein Neugeborenes mit Zwerchfellhernie soll operiert werden. Was ist Ihr Vorgehen?',
@@ -4411,7 +4447,7 @@ Ablauf innerklinisch:
 • Kompressionstiefe etwa ein Drittel des Thoraxdurchmessers, Frequenz 100–120 pro Minute
 • Adrenalin 10 µg/kg intravenös oder intraossär, maximal 1 mg je Bolus, Wiederholung alle 3–5 Minuten
 • Defibrillation bei Kammerflimmern oder pulsloser ventrikulärer Tachykardie mit 4 J/kg
-• Amiodaron 5 mg/kg nach dem dritten und fünften Schock
+• Amiodaron 5 mg/kg nach dem dritten und fünften Schock; bei refraktärem Kammerflimmern (über 5 Schocks) Energie schrittweise bis 8 J/kg steigern (ERC 2025)
 • Zugang: nach kurzem Versuch intraossär
 
 Reversible Ursachen gezielt suchen: Hypoxie an erster Stelle, dazu Hypovolämie, Hypothermie, Elektrolytstörungen, Spannungspneumothorax, Tamponade, Intoxikation, Thrombose.
@@ -4419,6 +4455,7 @@ Nach Wiederkehr des Kreislaufs: Normoxie und Normokapnie anstreben, Fieber verme
 n:`„Woran erkennen Sie den Kreislaufstillstand beim Säugling?" — Keine Lebenszeichen und kein sicher tastbarer Puls innerhalb von 10 Sekunden; beim Säugling wird brachial oder femoral getastet.
 „Welche Rolle spielt die Bradykardie?" — Eine Frequenz unter 60 pro Minute mit schlechter Perfusion wird beim Kind wie ein Kreislaufstillstand behandelt.`,
 ref:`Kinderreanimation · Leitlinien des European Resuscitation Council 2025 (Oktober 2025)`,
+kor:`Ergänzung aus ERC 2025.`,
 t:['Kinder','Reanimation','Notfall']},
 
 {id:'H20',d:'H',q:'Ein Kind mit korrigiertem Fallot-Tetralogie-Herzfehler kommt zur Zahnsanierung. Was beachten Sie?',
@@ -4512,7 +4549,7 @@ ref:`Kardioanästhesie · Ablauf der extrakorporalen Zirkulation`,
 t:['Kardio','Herzchirurgie','Gerinnung']},
 
 {id:'I2',d:'I',q:'Ein Patient soll eine Lobektomie bekommen. Wie beurteilen Sie präoperativ die Operabilität und wie führen Sie ihn?',
-a:`Funktionelle Beurteilung in drei Schritten: Lungenfunktion mit Einsekundenkapazität und Diffusionskapazität, Berechnung der vorhergesagten postoperativen Werte anhand der zu entfernenden Segmente, bei Grenzwerten Belastungstest mit Spiroergometrie. Als grobe Grenze gelten vorhergesagte postoperative Werte unter 40 % und eine maximale Sauerstoffaufnahme unter 10–15 ml/kg/min als Hochrisiko.
+a:`Funktionelle Beurteilung in drei Schritten: Lungenfunktion mit Einsekundenkapazität und Diffusionskapazität, Berechnung der vorhergesagten postoperativen Werte anhand der zu entfernenden Segmente, bei Grenzwerten Belastungstest mit Spiroergometrie. Orientierung nach ERS/ESTS: vorhergesagte postoperative Werte über 60 % bedeuten niedriges Risiko, darunter folgt ein Belastungstest; eine maximale Sauerstoffaufnahme unter 10 ml/kg/min (oder unter 35 % des Solls) bedeutet hohes, über 20 ml/kg/min niedriges Risiko.
 
 Führung: thorakale Periduralanalgesie oder Paravertebralkatheter, linksseitiger Doppellumentubus mit bronchoskopischer Lagekontrolle, lungenprotektive Ein-Lungen-Ventilation mit 4–6 ml/kg, PEEP der abhängigen Lunge, CPAP der nicht abhängigen Lunge bei Hypoxämie, restriktive Volumentherapie wegen Lungenödemgefahr, Vermeidung von Hyperoxie.
 
@@ -4520,6 +4557,7 @@ Nach der Resektion: Dichtigkeitsprüfung, vorsichtige Beblähung, frühe Extubat
 n:`„Warum ist die restriktive Volumentherapie hier wichtig?" — Das Postpneumonektomie-Lungenödem ist eine gefürchtete Komplikation; die verbleibende Lunge nimmt das gesamte Herzzeitvolumen auf.
 „Welche Alternative zum Doppellumentubus gibt es?" — Bronchusblocker, besonders bei schwierigem Atemweg, Kindern oder wenn postoperativ beatmet wird.`,
 ref:`Thoraxanästhesie · Präoperative Funktionsbeurteilung und Ein-Lungen-Ventilation`,
+kor:`Operabilitätsgrenzen an den ERS/ESTS-Algorithmus angepasst.`,
 t:['Thorax','Beatmung','Perioperativ']},
 
 {id:'I3',d:'I',q:'Eine Kraniotomie in sitzender Position steht an. Welche Risiken besprechen Sie und wie überwachen Sie?',
@@ -4648,7 +4686,7 @@ t:['HNO','Atemweg','Sicherheit']},
 
 {id:'I12',d:'I',q:'Eine Sectio wird als Notsectio angemeldet. Welche Dringlichkeitskategorien gibt es und welches Verfahren wählen Sie?',
 a:`Kategorien:
-• Kategorie 1: unmittelbare Lebensgefahr für Mutter oder Kind — Entschluss-Entwicklungs-Zeit möglichst unter 10–15 Minuten
+• Kategorie 1: unmittelbare Lebensgefahr für Mutter oder Kind — Entbindung so schnell wie sicher möglich; die deutsche Vorgabe für die Notsectio ist eine Entschluss-Entwicklungs-Zeit von höchstens 20 Minuten
 • Kategorie 2: maternale oder fetale Beeinträchtigung ohne unmittelbare Lebensgefahr
 • Kategorie 3: frühzeitige Entbindung nötig, aber keine Beeinträchtigung
 • Kategorie 4: geplante Sectio
@@ -4662,6 +4700,7 @@ Immer: Aspirationsprophylaxe, Linksseitenlage, Präoxygenierung, Vasopressor-Per
 n:`„Warum ist die Allgemeinanästhesie riskanter?" — Schwieriger Atemweg, Aspiration, Awareness und größere Blutungsneigung durch die Volatila.
 „Was ist die häufigste Ursache für ein schlechtes Ergebnis bei Kategorie 1?" — Verzögerte Kommunikation und unklare Rollenverteilung, nicht die Technik.`,
 ref:`Geburtshilfliche Anästhesie · Sectio-Kategorien und Verfahrenswahl`,
+kor:`E-E-Zeit nach deutscher Vorgabe (≤ 20 min).`,
 t:['Geburtshilfe','Notfall','Organisation']},
 
 {id:'I13',d:'I',q:'Ein Polytrauma wird im Schockraum angekündigt. Was ist Ihre Rolle und wie priorisieren Sie?',
@@ -4859,7 +4898,7 @@ t:['Toxikologie','Intensiv','Notfall']},
 a:`Grundregel: keine Prognose in den ersten 72 Stunden nach Wiedererwärmung und ohne Ausschluss von Störfaktoren wie Sedierung, Relaxanzien, Hypothermie, Kreislaufinstabilität, Elektrolyt- und Stoffwechselstörungen.
 
 Multimodales Vorgehen frühestens ab 72 Stunden:
-• Klinisch: beidseits fehlende Pupillen- und Kornealreflexe, Status myoklonicus in den ersten 48 Stunden
+• Klinisch: beidseits fehlende Pupillen- und Kornealreflexe, Status myoclonus innerhalb von 72 Stunden
 • Elektrophysiologisch: beidseits fehlende kortikale Antwort der somatosensibel evozierten Potenziale, hochmalignes EEG-Muster
 • Biomarker: anhaltend hohe neuronenspezifische Enolase
 • Bildgebung: ausgeprägte Hirnschwellung mit aufgehobener Mark-Rinden-Differenzierung, diffuse Schädigung in der Kernspintomographie
@@ -4871,6 +4910,7 @@ n:`„Was gilt seit TTM2 zur Temperatur?" — Kein Vorteil einer Kühlung auf 33
 „Warum ist die Selbsterfüllung ein Problem?" — Wird die Therapie aufgrund einer Prognose beendet, bestätigt sich diese zwangsläufig — deshalb strenge Kriterien und Zeitabstand.`,
 ref:`Post-Reanimationsbehandlung · Multimodale Prognoseeinschätzung`,
 st:`TTM2 (NEJM 2021): Hypothermie 33 °C ohne Vorteil gegenüber Normothermie mit Fiebervermeidung; ERC- und ESICM-Empfehlungen zur Prognostik.`,
+kor:`ERC/ESICM 2021: Status myoclonus ≤ 72 h.`,
 t:['Reanimation','Intensiv','Prognose']},
 
 {id:'J11',d:'J',q:'Ein Patient hat einen Status epilepticus. Wie behandeln Sie stufenweise?',
@@ -4937,7 +4977,8 @@ n:`„Was können viskoelastische Verfahren nicht?" — Von-Willebrand-Mangel, F
 „Darf man Algorithmen zwischen Geräten übertragen?" — Nein. Reagenzien, Aktivatoren und Grenzwerte unterscheiden sich; jeder Algorithmus gilt nur für sein Gerät.`,
 ref:`Schmitt FCF, Schöchl H, Weber CF et al.: Update der Point-of-care-basierten Gerinnungstherapie · Die Anaesthesiologie 2024;73:110–123 (Open Access)`,
 ex:`Die Laborwerte zeigen nur den Startschuss der Gerinnung im Reagenzglas. Das viskoelastische Verfahren filmt dagegen, wie fest das Gerinnsel im echten Blut wird — und ob es wieder zerfällt.`,
-st:`iTACTIC (Ann Surg 2019/2021): kein Gesamtüberlebensvorteil, signifikanter Vorteil nur in der Subgruppe mit Schädel-Hirn-Trauma. RETIC (Lancet Haematol 2017): weniger Massivtransfusionen. Der publizierte Algorithmus selbst hat nur Evidenzgrad 4b.`,
+st:`ITACTIC (Intensive Care Med 2021): kein Gesamtüberlebensvorteil, signifikanter Vorteil nur in der Subgruppe mit Schädel-Hirn-Trauma. RETIC (Lancet Haematol 2017): weniger Massivtransfusionen. Der publizierte Algorithmus selbst hat nur Evidenzgrad 4b.`,
+kor:`Quelle von ITACTIC korrigiert.`,
 t:['Gerinnung','Diagnostik','Blutung']},
 
 {id:'J15',d:'J',q:'Der Patient blutet, das viskoelastische Verfahren läuft. Gehen Sie den Algorithmus durch.',
@@ -4953,8 +4994,9 @@ Dann in dieser Reihenfolge:
 
 Behandelt wird nur, wer klinisch blutet — der Wert allein ist keine Indikation.`,
 n:`„Was tun Sie bei anhaltender Blutung trotz normwertiger Tests?" — An die Lücken denken: Thrombozytenfunktion prüfen, Von-Willebrand-Faktor und Faktor XIII empirisch behandeln (Faktor XIII 15–20 IE/kg, Ziel über 60 % Aktivität).
-„Warum Calciumchlorid statt Calciumgluconat?" — Es enthält etwa dreimal mehr ionisiertes Calcium pro Ampulle; die Zielkonzentration für eine suffiziente Hämostase liegt über 0,9 mmol/l.`,
+„Warum Calciumchlorid statt Calciumgluconat?" — Es enthält etwa dreimal mehr ionisiertes Calcium pro Ampulle; Ziel für eine suffiziente Hämostase ist ein ionisiertes Calcium über 0,9 bis 1,0 mmol/l.`,
 ref:`POC-Algorithmus für ROTEM Delta und ClotPro · Die Anaesthesiologie 2024;73:110–123`,
+kor:`Calcium-Ziel mit den übrigen Karten harmonisiert.`,
 t:['Gerinnung','Blutung','Algorithmus']},
 
 {id:'J16',d:'J',q:'Ihr blutender Patient nimmt ein Antikoagulans. Wie antagonisieren Sie, je nach Substanz?',
@@ -4978,10 +5020,11 @@ Diagnostische Trias des akuten Leberversagens: zwei- bis dreifach erhöhte Trans
 Intensivmedizinisch vereinfacht: Gesamtbilirubin über 2 mg/dl bedeutet Leberdysfunktion, über 5 mg/dl Leberversagen.
 
 Scores: CLIF-SOFA für Verlauf und Prognose — ab mehr als 2 Punkten, bei Katecholaminbedarf oder Vigilanzminderung Aufnahme auf die Intensivstation. Für die Transplantationsindikation MELD beziehungsweise MELD-Na beim akut-auf-chronischen und die King's-College-Kriterien beim akuten Leberversagen.`,
-n:`„Wie lauten die King's-College-Kriterien bei Paracetamol?" — pH unter 7,3 unabhängig von der Enzephalopathie, oder alle drei: Prothrombinzeit über 100 s (INR über 6,7), Kreatinin über 3,4 mg/dl und Enzephalopathie Grad III oder IV.
+n:`„Wie lauten die King's-College-Kriterien bei Paracetamol?" — pH unter 7,3 unabhängig von der Enzephalopathie, oder alle drei: Prothrombinzeit über 100 s (INR über 6,5), Kreatinin über 3,4 mg/dl und Enzephalopathie Grad III oder IV.
 „Wann kontaktieren Sie ein Transplantationszentrum?" — Bei Enzephalopathie, INR über 1,5, Hypoglykämie, metabolischer Azidose, akuter Nierenschädigung, hohem Laktat trotz Volumen — und ab zwei Organversagen beim akut-auf-chronischen Verlauf.`,
 ref:`Sauer M: Leberversagen — Ursachen, Diagnostik und Therapiekonzepte · Anästh Intensivmed 2025;66:461–471`,
 st:`Krankenhausüberleben ohne Transplantation etwa 43 % beim akuten und 10–50 % beim akut-auf-chronischen Leberversagen; Inzidenz einer Leberdysfunktion bei Intensivpatienten rund 11 %, bei Sepsis 19–22 %.`,
+kor:`King's-College-Kriterien: INR > 6,5 (wie C26).`,
 t:['Leber','Intensiv','Scores']},
 
 {id:'J18',d:'J',q:'Wie sieht die Basistherapie beim Leberversagen aus, und wie behandeln Sie das hepatorenale Syndrom?',
@@ -4990,14 +5033,15 @@ a:`Basistherapie: Euvolämie, Normotonie, Normoxygenierung, Normoglykämie, Elek
 • Mittlerer arterieller Druck über 60–65 mmHg, bei vorbestehendem Hypertonus oder akuter Nierenschädigung über 75 mmHg; Vasopressor der Wahl Noradrenalin
 • PEEP zurückhaltend und engmaschig reevaluieren — hohe Werte können den Verlauf verschlechtern
 • Ernährung enteral innerhalb von 24 bis 48 Stunden, zunächst 12–25 kcal/kg, dann Steigerung auf etwa 35 kcal/kg; keine Proteinrestriktion, 1,2–1,5 g/kg; auf Refeeding-Syndrom achten
-• Albumin bei Aszitesverlust über 3–5 Liter pro Tag mit 6–8 g je Liter
+• Albumin bei Parazentese über 5 Liter mit 6–8 g je entferntem Liter
 
-Hepatorenales Syndrom: Über die Hälfte der Patienten entwickelt eine akute Nierenschädigung. Kriterien sind Aszites, Zirrhose und portale Hypertension. Erst Risikofaktoren entfernen — Nephrotoxine, nichtsteroidale Antirheumatika, Diuretika absetzen, Infektion behandeln, Volumen ausgleichen; Albumin 1 g/kg über zwei Tage. Vasokonstriktor der Wahl ist Terlipressin, möglichst kontinuierlich mit 4–12 mg pro Tag, kombiniert mit Albumin.
+Hepatorenales Syndrom: Über die Hälfte der Patienten entwickelt eine akute Nierenschädigung. Kriterien sind Aszites, Zirrhose und portale Hypertension. Erst Risikofaktoren entfernen — Nephrotoxine, nichtsteroidale Antirheumatika, Diuretika absetzen, Infektion behandeln, Volumen ausgleichen; Albumin 1 g/kg über zwei Tage. Vasokonstriktor der Wahl ist Terlipressin, möglichst kontinuierlich, beginnend mit 2 mg und bis 12 mg pro Tag (EASL), kombiniert mit Albumin.
 
 Spontan bakterielle Peritonitis: Cephalosporin der Gruppe 3a, bei nosokomialem Verlauf Carbapenem, plus Albumin an Tag 1 mit 1,5 g/kg und an Tag 3 mit 1,0 g/kg.`,
 n:`„Wann substituieren Sie Gerinnungsfaktoren?" — Nur bei aktiver Blutung oder vor großen Eingriffen, gesteuert über viskoelastische Tests. Die Hämostase ist rebalanciert; Quick und PTT bilden sie nicht ab, und eine Überkorrektur erhöht das Thromboserisiko bis zur Pfortaderthrombose.
 „Thromboseprophylaxe trotz INR-Erhöhung?" — Ja, niedermolekulares Heparin, gerade zur Vermeidung einer Portalvenenthrombose. Thrombozytenkonzentrate erst unter 30/nl, vor Eingriffen unter 60/nl.`,
 ref:`Leberversagen · Basistherapie und Komplikationen, Anästh Intensivmed 2025;66:461–471`,
+kor:`Albumin nach Parazentese (EASL): ab 5 l. Terlipressin-Startdosis nach EASL 2018.`,
 t:['Leber','Intensiv','Hämodynamik']},
 
 {id:'J19',d:'J',q:'Ihr Patient mit Leberversagen wird zunehmend somnolent. Wie behandeln Sie die hepatische Enzephalopathie und womit sedieren Sie?',
@@ -5661,16 +5705,17 @@ t:['Prämedikation','Gerinnung','Perioperativ']},
 {id:'M7',d:'M',q:'Was macht eine wirksame Aufklärung aus, und wer darf sie durchführen?',
 a:`Inhaltlich: Art und Ablauf des Verfahrens, die eingriffstypischen Risiken auch bei geringer Häufigkeit, wenn sie das Leben des Patienten belasten würden, sowie echte Behandlungsalternativen mit unterschiedlichen Belastungen und Risiken. Die Aufklärung ist mündlich zu führen; das Formular ergänzt sie und ersetzt sie nicht.
 
-Zeitpunkt: so rechtzeitig, dass der Patient seine Entscheidung wohlüberlegt treffen kann. Bei stationären Eingriffen in der Regel am Vortag, bei ambulanten Eingriffen kann der Eingriffstag genügen, wenn eine echte Bedenkzeit bleibt. Eine Aufklärung unmittelbar vor Einleitung, wenn der Patient bereits im Vorbereitungsraum liegt, ist nicht rechtzeitig.
+Zeitpunkt: so rechtzeitig, dass der Patient seine Entscheidung wohlüberlegt treffen kann. Bei stationären Eingriffen in der Regel am Vortag, bei ambulanten Eingriffen kann der Eingriffstag genügen, wenn eine echte Bedenkzeit bleibt. Eine feste 24-Stunden-Frist steht nicht im Gesetz. Eine Aufklärung unmittelbar vor Einleitung, wenn der Patient bereits im Vorbereitungsraum liegt, ist nicht rechtzeitig.
 
 Wer: ein Arzt, der über die notwendige Fachkunde verfügt — nicht zwingend derjenige, der die Narkose führt. Eine Delegation an nichtärztliches Personal ist unzulässig.
 
-Dokumentation: Gesprächsinhalt, Zeitpunkt, Nachfragen, besondere Hinweise und die Einwilligung — beweisrechtlich zählt das dokumentierte Gespräch, nicht das unterschriebene Blatt.
+Dokumentation: Gesprächsinhalt, Zeitpunkt, Nachfragen, besondere Hinweise und die Einwilligung — beweisrechtlich zählt das dokumentierte Gespräch, nicht das unterschriebene Blatt. Die Unterschrift ist gesetzlich nicht vorgeschrieben, sie dient dem Beweis. Von allem, was der Patient unterzeichnet, muss er eine Abschrift erhalten (§ 630e Abs. 2 BGB) — unaufgefordert.
 
 Sonderfall Verfahrenswechsel: Ändert sich das geplante Verfahren wesentlich, ist erneut aufzuklären.`,
 n:`„Was gilt bei Sprachbarriere?" — Ein sprachkundiger Dolmetscher ist erforderlich; Angehörige, besonders Kinder, sind dafür ungeeignet, die Hinzuziehung wird dokumentiert.
 „Was ist die therapeutische Aufklärung?" — Die Information über das eigene Verhalten, etwa Nüchternheit, Medikamenteneinnahme, Fahrverbot nach ambulanter Anästhesie — sie ist von der Risikoaufklärung zu trennen.`,
 ref:`Aufklärung und Einwilligung · Patientenrechtegesetz, §§ 630d und 630e BGB`,
+kor:`Ergänzt: keine gesetzliche 24-Stunden-Frist, Unterschrift nicht vorgeschrieben, Abschrift ist Pflicht (§ 630e BGB).`,
 t:['Recht','Aufklärung','Organisation']},
 
 {id:'M8',d:'M',q:'Ihr Patient ist dement und hat einen Betreuer. Wer willigt ein — und was gilt im Notfall?',
@@ -5680,8 +5725,9 @@ Reihenfolge:
 1. Der einwilligungsfähige Patient entscheidet selbst — auch gegen ärztlichen Rat
 2. Fehlt die Einwilligungsfähigkeit, gilt eine Patientenverfügung, sofern sie auf die Situation passt
 3. Sonst entscheidet der Bevollmächtigte oder der Betreuer mit passendem Aufgabenkreis, gebunden an den mutmaßlichen Willen
-4. Liegt nichts vor, ist eine Betreuung anzuregen
-5. Im Notfall wird nach mutmaßlichem Willen behandelt; die Einwilligung wird nachgeholt
+4. Fehlen Vollmacht und Betreuung, greift das Ehegattennotvertretungsrecht (§ 1358 BGB, seit 2023): Bei Bewusstlosigkeit oder Krankheit entscheidet der Ehegatte in der Gesundheitssorge, höchstens 6 Monate lang. Ausgeschlossen, wenn die Ehegatten getrennt leben oder eine Ablehnung bekannt ist. Der Arzt bestätigt die Voraussetzungen schriftlich und lässt sich vom Ehegatten versichern, dass kein Ausschlussgrund vorliegt
+5. Sonst ist beim Betreuungsgericht eine Betreuung anzuregen, bei Dringlichkeit als Eilbetreuung
+6. Im Notfall wird nach mutmaßlichem Willen behandelt; die Einwilligung wird nachgeholt
 
 Bei Minderjährigen entscheiden die Sorgeberechtigten; einsichtsfähige Jugendliche sind einzubeziehen und haben bei elektiven Eingriffen ein Vetorecht. Verweigern Sorgeberechtigte eine notwendige Behandlung, wird über Klinikleitung und Familiengericht entschieden, im Notfall zugunsten des Kindeswohls behandelt.
 
@@ -5689,6 +5735,7 @@ Immer dokumentieren: worauf sich die Einschätzung der Einwilligungsfähigkeit s
 n:`„Gilt eine Patientenverfügung auch im Operationssaal?" — Ja, sie ist bindend, soweit sie die Situation trifft; ein pauschaler Verzicht auf Reanimation muss vor dem Eingriff besprochen und schriftlich präzisiert werden.
 „Wer entscheidet bei Uneinigkeit zwischen Betreuer und Behandlungsteam?" — Bei Streit über den mutmaßlichen Willen entscheidet das Betreuungsgericht.`,
 ref:`Einwilligungsfähigkeit, Betreuung und Patientenverfügung · §§ 1827 ff. BGB`,
+kor:`Ergänzt: Ehegattennotvertretungsrecht (§ 1358 BGB) fehlte, dazu Eilbetreuung.`,
 t:['Recht','Ethik','Aufklärung']},
 
 {id:'M9',d:'M',q:'Eine Zeugin Jehovas lehnt Blutprodukte ab und soll eine Hysterektomie bekommen. Wie gehen Sie vor?',
@@ -5727,7 +5774,7 @@ st:`PremedX (JAMA 2015): keine bessere Patientenerfahrung durch präoperatives L
 t:['Prämedikation','Pharmakologie','Delir']},
 
 {id:'M11',d:'M',q:'Welche Nüchternheitsanweisung geben Sie, und welche Sonderfälle beachten Sie?',
-a:`Standard für elektive Eingriffe: klare Flüssigkeit bis 2 Stunden vorher — beim Kind vielerorts bis 1 Stunde; Muttermilch 4 Stunden; feste Nahrung, Milch und Säuglingsnahrung 6 Stunden.
+a:`Standard für elektive Eingriffe: klare Flüssigkeit bis 2 Stunden vorher, leichte Mahlzeit und Milch bis 6 Stunden vorher. Beim Kind gilt die 6-4-3-1-Regel (S1-Leitlinie DGAI 2022): vollwertige Mahlzeit 6 Stunden, kleine leichte Mahlzeit sowie Formula- oder Kuhmilch 4 Stunden, Muttermilch 3 Stunden, klare Flüssigkeit 1 Stunde.
 
 Klar heißt: Wasser, Tee oder Kaffee ohne Milch, klarer Saft ohne Fruchtfleisch, kohlenhydrathaltige Trinklösung. Ein Kohlenhydratdrink bis 2 Stunden vorher ist Teil vieler ERAS-Konzepte und reduziert Durst, Hunger und Insulinresistenz.
 
@@ -5739,6 +5786,7 @@ Kaugummi und Bonbons verschieben den Termin nicht zwingend — sie werden wie kl
 n:`„Warum ist die Magensonographie interessant?" — Sie beurteilt den Antrumsinhalt qualitativ und semiquantitativ und beantwortet die Frage nach der Nüchternheit individuell statt pauschal.
 „Was gilt für das Rauchen?" — Am Operationstag verzichten; ein Stopp mehrere Wochen vorher senkt pulmonale und Wundkomplikationen deutlich.`,
 ref:`Perioperative Nüchternheit · Internationaler Konsens (Anaesthesia 2026) und ERAS-Konzepte`,
+kor:`Kindernüchternheit nach S1-Leitlinie DGAI 2022 (6-4-3-1-Regel), Erwachsene und Kinder getrennt.`,
 t:['Prämedikation','Aspiration','Organisation']},
 
 {id:'M12',d:'M',q:'Ein Patient kommt sechs Wochen vor einer großen Operation in Ihre Ambulanz. Was lohnt sich in dieser Zeit noch?',
@@ -5916,7 +5964,7 @@ const WORD='[A-Za-zÄÖÜäöüß0-9]';
 const abbrCache={};
 function abbrsIn(c){
   if(abbrCache[c.id]) return abbrCache[c.id];
-  const hay=[c.q,c.a,c.n||'',c.ex||'',c.st||'',c.ref||''].join(' \n ');
+  const hay=[c.q,c.a,c.n||'',c.ex||'',c.st||'',c.ref||'',c.kor||''].join(' \n ');
   const out=ABBR.filter(([k])=>{
     const re=new RegExp('(^|[^'+WORD.slice(1,-1)+'])'+esc(k)+'($|[^'+WORD.slice(1,-1)+'])');
     return re.test(hay);
@@ -5926,6 +5974,7 @@ function abbrsIn(c){
 function Extras({c}){
   const ab=abbrsIn(c);
   return (<>
+    {c.kor && <div className="korr"><b>Korrigiert im Dezember 2026</b>{c.kor}</div>}
     {c.ex && <div className="simple"><b>Einfach erklärt</b>{c.ex}</div>}
     {c.n && <div className="merke"><b>Prüfer hakt nach</b>{c.n}</div>}
     {c.st && <div className="studien"><b>Aktuelle Studien</b>{c.st}</div>}
@@ -6282,6 +6331,7 @@ function Ref({st,setSt,go,only}){
       if(filter==='st' && !c.st) return false;
       if(filter==='stern' && !isStar(st,c.id)) return false;
       if(filter==='offen' && lastOf(st,c.id)!==0) return false;
+      if(filter==='kor' && !c.kor) return false;
       if(filter==='weg' && !isSkip(st,c.id)) return false;
       if(filter!=='weg' && isSkip(st,c.id)) return false;
       if(dom && c.d!==dom) return false;
@@ -6296,7 +6346,7 @@ function Ref({st,setSt,go,only}){
       <input className="srch" value={q} onChange={e=>setQ(e.target.value)}
         placeholder="Suchen: Stichwort, Substanz, Fragennummer" />
       <div style={{display:'flex',gap:6,flexWrap:'wrap',marginBottom:8}}>
-        {[['alle','Alle Fragen'],['stern','★ Markiert'],['offen','Nicht gewusst'],['st','Mit Studien'],['weg','Verworfen']].map(([k,l])=>(
+        {[['alle','Alle Fragen'],['stern','★ Markiert'],['offen','Nicht gewusst'],['st','Mit Studien'],['kor','Korrigiert 12/2026'],['weg','Verworfen']].map(([k,l])=>(
           <button key={k} className="tag" style={{padding:'6px 12px',
             color:filter===k?'var(--green)':'var(--dim)',
             borderColor:filter===k?'var(--r2-b)':'var(--line)'}}
